@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install (locked)
+        run: uv sync --locked --all-extras
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Tests (standard suite; the extended regression is opt-in)
+        run: uv run pytest
+
+      - name: Command-line smoke test from outside the repository
+        run: |
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/.venv/bin/network-design" --version
+          "$GITHUB_WORKSPACE/.venv/bin/network-design" datasets
+          "$GITHUB_WORKSPACE/.venv/bin/network-design" solve random_5_sources 3 ET
+          "$GITHUB_WORKSPACE/.venv/bin/network-design" table 4 -o tables
+          "$GITHUB_WORKSPACE/.venv/bin/network-design" figure 14 -o figures
+          test -f tables/table_4.csv && test -f figures/figure_14.png

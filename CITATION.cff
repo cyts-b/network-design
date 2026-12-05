@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or its data, please cite the article listed under
+  preferred-citation.
+title: "network-design: heuristic methods for minimum-cost pipeline network design"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Yeates
+    given-names: Christopher
+abstract: >-
+  Algorithms, research datasets and figure/table scripts accompanying the article
+  "Heuristic Methods for Minimum-Cost Pipeline Network Design – a Node Valency Transfer
+  Metaheuristic" (Networks and Spatial Economics, 2021): local search, Delta Change, Edge
+  Turn, VNS, Tabu Search, the High Valency Shuffle metaheuristic and exhaustive enumeration
+  for minimum-cost capacitated trees.
+keywords:
+  - network design
+  - heuristics
+  - metaheuristics
+  - minimum-cost trees
+  - pipeline networks
+  - CO2 transport
+identifiers:
+  - type: doi
+    value: 10.1007/s11067-021-09550-9
+    description: The article this software accompanies
+preferred-citation:
+  type: article
+  title: "Heuristic Methods for Minimum-Cost Pipeline Network Design – a Node Valency Transfer Metaheuristic"
+  authors:
+    - family-names: Yeates
+      given-names: Christopher
+    - family-names: Schmidt-Hattenberger
+      given-names: Cornelia
+    - family-names: Weinzierl
+      given-names: Wolfgang
+    - family-names: Bruhn
+      given-names: David
+  journal: Networks and Spatial Economics
+  volume: 21
+  issue: 4
+  start: 839
+  end: 871
+  year: 2021
+  doi: 10.1007/s11067-021-09550-9
+  url: https://doi.org/10.1007/s11067-021-09550-9

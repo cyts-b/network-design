@@ -4,7 +4,7 @@
  "description": "95-node German cluster 6 (143 emitters at 94 locations + sink at the emission-weighted centroid)",
  "experiment": {
   "cluster": 6,
-  "sink": "emission-weighted centre of mass of merged sources",
+  "sink": "emission-weighted centroid of the cluster's emitters (in exact arithmetic equal to that of the merged sources; network_design.instances.weighted_centroid reproduces the stored position)",
   "coordinate_reference_system": "EPSG:3857 (inherited)",
   "units": "EPSG:3857 metres; t CO2/yr"
  },

@@ -132,6 +132,26 @@ def test_optimality_status(case_id, algorithm):
         assert math.isclose(expected["cost_recomputed"], optimum["cost_stored"], rel_tol=COST_RTOL)
 
 
+def test_agreement_with_best_known_solution():
+    """Grid cluster 2 has no exhaustive optimum. The reproduced VSET solution of fast_04 is
+    compared with the best known solution, the cheapest stored solution among the compared
+    algorithms (optimal*): agreement with it is not a claim of optimality."""
+    from network_design.publication.summaries import COMPARED, _stored, reference
+
+    case = CASES["fast_04_grid2_hvs_transfer_step"]
+    assert "optimum" not in case
+    dataset, instance = case["dataset"], case["instance"]
+    best_algorithm, best_cost = reference(dataset, COMPARED, use_optimum=False)[instance]
+    _, _, topologies = _stored(dataset)
+    expected = case["expected"]["shuffle_edge"]
+    reproduced = {frozenset(e) for e in expected["edges"]}
+    assert expected["cost_recomputed"] >= best_cost * (1 - COST_RTOL)
+    same_value = math.isclose(expected["cost_recomputed"], best_cost, rel_tol=COST_RTOL)
+    same_topology = reproduced == topologies[(instance, best_algorithm)]
+    assert same_topology == same_value
+    assert same_value  # on this instance VSET attains the best known solution
+
+
 def test_cost_rounding_case_records_last_bit_difference():
     """fast_06: the stored and recomputed costs differ in the last bits only."""
     case = CASES["fast_06_random7_cost_rounding"]["expected"]["edge"]

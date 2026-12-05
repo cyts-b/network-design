@@ -45,7 +45,7 @@ build-backend = "hatchling.build"
 packages = ["src/network_design"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "docs", "README.md", "CITATION.cff", "pyproject.toml", "uv.lock"]
+include = ["src", "tests", "docs", "examples", "README.md", "CITATION.cff", "pyproject.toml", "uv.lock"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

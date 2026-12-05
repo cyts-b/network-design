@@ -239,3 +239,26 @@ def test_algorithm_registry():
 
 def test_small_instance_generator_count():
     assert len(small_instances()) == 8
+
+
+def test_optimal_value_does_not_imply_optimal_topology():
+    """Two mirror-image trees share the optimal objective value but not the topology.
+
+    Equality with a stored optimal topology (what "percent optimal" counts) is stricter than
+    equality of the optimal objective value.
+    """
+    nodes = [
+        (1, (1.0, 1.0), 1.0),
+        (2, (1.0, -1.0), 1.0),
+        (3, (3.0, 0.0), 1.0),
+        (0, (0.0, 0.0), -3.0),
+    ]
+    solution, cost = nd.optimal_from_prufer_sequence(nd.build_network(nodes), nd.cost_capacity)
+    assert edge_set(solution) == {frozenset((0, 1)), frozenset((0, 2)), frozenset((1, 3))}
+
+    mirror = nd.build_network(nodes)
+    mirror.add_edges_from([(0, 1), (0, 2), (2, 3)])
+    mirror = nd.calculate_flows(mirror)
+    mirror_cost = nd.network_cost(nd.cost_capacity, mirror)
+    assert mirror_cost == cost  # same optimal objective value (bitwise, by symmetry)
+    assert edge_set(mirror) != edge_set(solution)  # but a different topology
