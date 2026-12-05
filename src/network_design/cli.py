@@ -10,6 +10,7 @@ Examples::
 """
 
 import argparse
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -64,10 +65,13 @@ def _cmd_solve(args):
 
 
 def _figures(numbers, output):
-    try:
-        from .publication.figures import FIGURES
-    except ImportError as exc:  # pragma: no cover
-        raise SystemExit(f"figures need matplotlib: install the 'plot' extra ({exc})") from exc
+    if importlib.util.find_spec("matplotlib") is None:
+        raise SystemExit(
+            "figures need matplotlib: install the 'plot' extra, "
+            "e.g. pip install 'network-design[plot]' or uv sync --extra plot"
+        )
+    from .publication.figures import FIGURES
+
     paths = []
     for n in numbers:
         if n not in FIGURES:

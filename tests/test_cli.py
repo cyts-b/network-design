@@ -59,3 +59,16 @@ def test_figure_output_directory(tmp_path):
     pytest.importorskip("matplotlib")
     main(["figure", "14", "-o", str(tmp_path)])
     assert (tmp_path / "figure_14.png").is_file()
+
+
+def test_figure_without_matplotlib_explains_the_extra(tmp_path, monkeypatch):
+    import importlib.util
+
+    real = importlib.util.find_spec
+    monkeypatch.setattr(
+        importlib.util,
+        "find_spec",
+        lambda name, *a: None if name == "matplotlib" else real(name, *a),
+    )
+    with pytest.raises(SystemExit, match="'plot' extra"):
+        main(["figure", "14", "-o", str(tmp_path)])

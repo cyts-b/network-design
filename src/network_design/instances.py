@@ -115,13 +115,19 @@ def sink_grid(cluster, n_points_x=None):
     """Candidate sink locations of the grid search around one cluster (requires shapely).
 
     A regular grid with spacing ``(maxx - minx) / n_points_x`` covers the bounding box of the
-    convex hull of the merged sources buffered by 50 km; the grid points inside the buffered
-    hull are the sink locations.
+    convex hull of the merged sources buffered by 50,000 EPSG:3857 units (the paper's "50 km");
+    the grid points inside the buffered hull are the sink locations.
 
     Returns:
         list of ``(x, y)`` in EPSG:3857.
     """
-    from shapely.geometry import MultiPoint, Point
+    try:
+        from shapely.geometry import MultiPoint, Point
+    except ImportError as exc:
+        raise ImportError(
+            "sink_grid needs shapely: install the 'spatial' extra, "
+            "e.g. pip install 'network-design[spatial]'"
+        ) from exc
 
     n_points_x = SINK_GRID_POINTS_X[cluster] if n_points_x is None else n_points_x
     sources = merge_colocated_sources(_emitter_rows(cluster))
