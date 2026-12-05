@@ -1,5 +1,5 @@
 {
- "purpose": "extended regression: the full regression scope against the authoritative recovered datasets",
+ "purpose": "extended regression: the full regression scope against the stored research datasets",
  "datasets": {
   "grid_cluster_1": {
    "path": "grid_cluster_1",

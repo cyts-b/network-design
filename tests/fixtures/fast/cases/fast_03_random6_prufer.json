@@ -273,7 +273,7 @@
   }
  },
  "provenance": {
-  "recovered_data": {
+  "source_dataset": {
    "dataset": "publication/random_6_sources",
    "sha256": {
     "nodes.parquet": "99677cb44a231796501cdd6b719b4bfe04f54af9332f3b444f216239c8b1d10c",

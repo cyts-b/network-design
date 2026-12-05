@@ -468,7 +468,7 @@
   "cost_stored_hex": "0x1.71f378b57da9cp+29"
  },
  "provenance": {
-  "recovered_data": {
+  "source_dataset": {
    "dataset": "publication/grid_cluster_1",
    "sha256": {
     "nodes.parquet": "53df887902537704335411ed631b37ff5c723501313e7ef3af73913336d900e9",

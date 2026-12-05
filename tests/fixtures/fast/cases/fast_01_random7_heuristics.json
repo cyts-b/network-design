@@ -696,7 +696,7 @@
   "cost_stored_hex": "0x1.3236adbc890dap+12"
  },
  "provenance": {
-  "recovered_data": {
+  "source_dataset": {
    "dataset": "publication/random_7_sources",
    "sha256": {
     "nodes.parquet": "a77b235456fd54b3667aeb669c05fc9fec17d2e143a9cf41f8751242ab920533",

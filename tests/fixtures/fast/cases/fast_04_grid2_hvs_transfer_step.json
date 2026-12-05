@@ -305,7 +305,7 @@
   }
  },
  "provenance": {
-  "recovered_data": {
+  "source_dataset": {
    "dataset": "publication/grid_cluster_2",
    "sha256": {
     "nodes.parquet": "51f960224ed0b2c73aa2cc35c1cbd991b8ef91d5c31bb89dc04e34fcc2ad1eeb",
