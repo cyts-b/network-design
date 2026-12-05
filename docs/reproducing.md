@@ -57,7 +57,9 @@ Markdown tables give notes. Figure titles say which values are stored.
 | Figs. 17–21 | grid-search maps per cluster: non-optimal sinks and their cost increase, zones of identical optimal topology (clusters 1–3), reference cost per sink | grid datasets |
 
 The figures reproduce the content of the paper's figures from the data; layout, colours and
-styling differ.
+styling differ. Each figure carries a caption line stating that it is reproduced from the
+stored results. Fig. 8 is the only original publication material, and its file name ends in
+`_original`.
 
 Further differences in presentation:
 - For clusters 2–5 the y axes of Fig. 12 and the colour-bar labels of Figs. 18–21 say

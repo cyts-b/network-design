@@ -56,6 +56,13 @@ FRAMES = {
     6: ((620000, 1050000), (6170000, 6980000)),
 }
 STORED_TIME_NOTE = "times: stored wall-clock times of the published runs"
+SOURCE_NOTE = "reproduced from the stored results of Yeates et al. (2021)"
+
+
+def _caption(fig, number, detail=""):
+    """Figure caption line marking the figure as reproduced from the stored results."""
+    text = f"Fig. {number}, {SOURCE_NOTE}" + (f"\n{detail}" if detail else "")
+    fig.suptitle(text, fontsize=7.5, color=MUTED)
 
 
 def _plt():
@@ -174,7 +181,7 @@ def _performance_panel(ax, summary, keys, ylim, ylabel, title):
 
 def _random_sets_figure(sizes, ylim, word, number, output_dir):
     plt = _plt()
-    fig, axes = plt.subplots(1, len(sizes), figsize=(2.4 * len(sizes), 2.9))
+    fig, axes = plt.subplots(1, len(sizes), figsize=(2.4 * len(sizes), 3.6), layout="constrained")
     for ax, n in zip(axes, sizes, strict=True):
         s = S.random_set_summary(n)
         _performance_panel(
@@ -188,12 +195,11 @@ def _random_sets_figure(sizes, ylim, word, number, output_dir):
     fig.legend(
         *_legend_handles(S.COMPARED),
         handler_map=_tuple_handler(),
-        loc="lower center",
-        ncol=4,
-        bbox_to_anchor=(0.5, -0.2),
+        loc="outside lower center",
+        ncol=5,
+        fontsize=7,
     )
-    fig.suptitle(f"Fig. {number} ({STORED_TIME_NOTE})", fontsize=8, color=MUTED, y=1.02)
-    fig.tight_layout()
+    _caption(fig, number, STORED_TIME_NOTE)
     return [_save(fig, output_dir, f"figure_{number:02d}")]
 
 
@@ -213,7 +219,7 @@ def figure_10(output_dir):
 def figure_12(output_dir):
     """Grid-search comparison per cluster: percent optimal (cluster 1) / optimal* (2-5)."""
     plt = _plt()
-    fig, axes = plt.subplots(2, 3, figsize=(8.5, 5.5))
+    fig, axes = plt.subplots(2, 3, figsize=(8.5, 5.8), layout="constrained")
     ylims = {1: (90, 100.5), 2: (60, 102), 3: (60, 102), 4: (0, 105), 5: (0, 105)}
     for k, ax in zip(range(1, 6), axes.flat, strict=False):
         s = S.grid_summary(k)
@@ -225,8 +231,7 @@ def figure_12(output_dir):
     axes.flat[-1].legend(
         *_legend_handles(S.COMPARED), handler_map=_tuple_handler(), loc="center", fontsize=7
     )
-    fig.suptitle(f"Fig. 12 ({STORED_TIME_NOTE})", fontsize=8, color=MUTED)
-    fig.tight_layout()
+    _caption(fig, 12, STORED_TIME_NOTE)
     return [_save(fig, output_dir, "figure_12")]
 
 
@@ -238,7 +243,7 @@ def figure_14(output_dir):
     plt = _plt()
     times = S.mean_times()
     fits = S.power_law_fits()
-    fig, ax = plt.subplots(figsize=(4.6, 5.6))
+    fig, ax = plt.subplots(figsize=(4.6, 5.8), layout="constrained")
     n = np.array(S.FIT_SIZES, dtype=float)
     grid = np.geomspace(n.min(), n.max(), 50)
     for key in S.COMPARED:
@@ -252,7 +257,7 @@ def figure_14(output_dir):
     ax.set_xticklabels(["6", "10", "20", "30"])
     ax.set_xlabel("Number of sources")
     ax.set_ylabel("Time (s)")
-    ax.set_title("Fig. 14: mean stored time; lines: fits t = A n^B (recomputed)", fontsize=8)
+    _caption(fig, 14, "mean stored times; lines: recomputed fits t = A·n^B (Table 4)")
     ax.legend(
         *_legend_handles(S.COMPARED), handler_map=_tuple_handler(), loc="upper left", fontsize=6
     )
@@ -266,28 +271,39 @@ def figure_16(output_dir):
     """Reduced Edge Turn: percent optimal* vs mean time of RET-ne, VSRET-ne, ET and VSET."""
     plt = _plt()
     s = S.reduced_edge_turn_summary()
-    fig, ax = plt.subplots(figsize=(4.2, 3.6))
-    for key in S.REDUCED:
+    fig, ax = plt.subplots(figsize=(4.8, 4.2), layout="constrained")
+    # Points at the same percentage are labelled alternately below and above, in time order
+    # (starting above for the two top rows, which lie close together).
+    seen = {}
+    for key in sorted(S.REDUCED, key=lambda k: s[k]["mean_time_s"]):
         base = "shuffle_edge" if key.startswith("meta_edge") else "edge"
         x, y = s[key]["mean_time_s"], s[key]["percent_optimal"]
         _scatter_algorithm(ax, base, x, y)
-        label = S.label(key)
+        group = (base, y)
+        below = seen.get(group, 0) % 2 == (0 if y < 85 else 1)
+        seen[group] = seen.get(group, 0) + 1
         ax.annotate(
-            label, (x, y), textcoords="offset points", xytext=(5, -9), fontsize=6, color=MUTED
+            S.label(key),
+            (x, y),
+            textcoords="offset points",
+            xytext=(0, -14 if below else 9),
+            ha="center",
+            fontsize=6,
+            color=INK,
         )
     ax.axhline(100, color=MUTED, lw=0.8, alpha=0.6, zorder=0)
     ax.set_xscale("log")
-    ax.set_ylim(-5, 105)
+    ax.set_ylim(-8, 110)
     ax.set_xlabel("Average calc. time (s)")
     ax.set_ylabel("Percent optimal*")
-    ax.set_title("Random graphs 28 sources\n(N=10)")
+    ax.set_title("Random graphs, 28 sources (N=10)")
     ax.legend(
         *_legend_handles(["edge", "shuffle_edge"]),
         handler_map=_tuple_handler(),
         loc="lower right",
         fontsize=6,
     )
-    fig.suptitle(f"Fig. 16 ({STORED_TIME_NOTE})", fontsize=8, color=MUTED)
+    _caption(fig, 16, STORED_TIME_NOTE)
     return [_save(fig, output_dir, "figure_16")]
 
 
@@ -399,7 +415,7 @@ def figure_11(output_dir):
     em = _emitters()
     networks = _lowest_cost_networks()
     max_flow = max(d["edge_cap"] for *_, g in networks.values() for _, _, d in g.edges(data=True))
-    fig, axes = plt.subplots(1, 2, figsize=(9, 6))
+    fig, axes = plt.subplots(1, 2, figsize=(9, 6.6), layout="constrained")
     for ax in axes:
         _draw_border(ax)
     for i, c in enumerate(em["spatial_cluster_euc"]):
@@ -448,13 +464,12 @@ def figure_11(output_dir):
         )
     )
     handles.append(Line2D([], [], ls="none", marker="x", color="#c00000", label="Lowest-cost sink"))
-    axes[0].legend(handles=handles[:-1], loc="upper left", fontsize=7)
-    axes[1].legend(handles=handles[-1:], loc="upper left", fontsize=7)
+    fig.legend(handles=handles, loc="outside lower center", ncol=7, fontsize=7)
     axes[0].set_title("CO$_2$ source clusters (marker area ∝ emissions)")
     axes[1].set_title("Lowest-cost networks (line width ∝ √flow)")
     for ax in axes:
         _map_axes(ax, _border_frame())
-    fig.suptitle("Fig. 11 (stored solutions; EPSG:3857)", fontsize=8, color=MUTED)
+    _caption(fig, 11, "stored solutions; EPSG:3857")
     return [_save(fig, output_dir, "figure_11")]
 
 
@@ -462,7 +477,7 @@ def figure_13(output_dir):
     """Example transformations from the grid search of cluster 2 (stored solutions)."""
     plt = _plt()
     ex = S.transformation_examples()
-    fig, axes = plt.subplots(1, 4, figsize=(10, 3.2))
+    fig, axes = plt.subplots(1, 4, figsize=(10, 3.4), layout="constrained")
     for p, panel in enumerate(("a", "b")):
         e = ex[panel]
         graphs = [
@@ -491,11 +506,11 @@ def figure_13(output_dir):
                 title += f"   {e['saving_percent']:+.2f}%"
             ax.set_title(title, fontsize=8)
             _map_axes(ax)
-    fig.suptitle(
-        "Fig. 13: cluster 2, sinks 10 (a) and 1190 (b); dashed circles: high-valency nodes; "
-        "cost change from stored costs",
-        fontsize=8,
-        color=MUTED,
+    _caption(
+        fig,
+        13,
+        "cluster 2, sinks 10 (a) and 1190 (b); black: sink; magenta: sources; "
+        "dashed circles: high-valency nodes; line width ∝ √flow; cost change from stored costs",
     )
     return [_save(fig, output_dir, "figure_13")]
 
@@ -518,7 +533,7 @@ def figure_15(output_dir):
     em = _emitters()
     frame = FRAMES[6]
     order = ["local", "vns", "delta", "edge", "tabu", "sources", "MST", "shuffle_edge"]
-    fig, axes = plt.subplots(2, 4, figsize=(10, 9))
+    fig, axes = plt.subplots(2, 4, figsize=(10, 9.4), layout="constrained")
     for ax, key in zip(axes.flat, order, strict=True):
         _draw_border(ax)
         if key == "sources":
@@ -532,7 +547,7 @@ def figure_15(output_dir):
                 linewidths=0.3,
                 alpha=0.85,
             )
-            ax.set_title("Sources")
+            ax.set_title("Sources", fontsize=8)
         else:
             g = graphs[key]
             same = [e for e in g.edges if frozenset(e) in best]
@@ -547,15 +562,14 @@ def figure_15(output_dir):
             diff_pct = table5[key]["cost_difference_percent"]
             name = "MST" if key == "MST" else S.label(key)
             note = "lowest cost" if key == "shuffle_edge" else f"{diff_pct:+.2f}%"
-            ax.set_title(f"{name}  ({note})")
+            ax.set_title(f"{name}  ({note})", fontsize=8)
         _map_axes(ax, frame)
-    fig.suptitle(
-        "Fig. 15: grey = pipelines shared with the lowest-cost (VSET) network, red = differences; "
+    _caption(
+        fig,
+        15,
+        "grey: pipelines shared with the lowest-cost (VSET) network; red: differences; "
         "line width ∝ √flow; cost differences from stored costs (MST recomputed)",
-        fontsize=8,
-        color=MUTED,
     )
-    fig.tight_layout()
     return [_save(fig, output_dir, "figure_15")]
 
 
@@ -596,7 +610,14 @@ def grid_map_figure(cluster, output_dir):
     n_panels = len(algorithms) + (1 if zones else 0) + 1
     ncols = 4 if n_panels > 9 else 3
     nrows = math.ceil(n_panels / ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(2.6 * ncols, 2.7 * nrows + 0.6))
+    (x0, x1), (y0, y1) = FRAMES[cluster]
+    panel_w = 2.4
+    fig, axes = plt.subplots(
+        nrows,
+        ncols,
+        figsize=(panel_w * ncols + 0.4, (panel_w * (y1 - y0) / (x1 - x0) + 0.45) * nrows + 1.0),
+        layout="constrained",
+    )
     em = _emitters()
     sel = [i for i, c in enumerate(em["spatial_cluster_euc"]) if c == cluster]
     size = {1: 4, 2: 6, 3: 8, 4: 40, 5: 70}[cluster]
@@ -617,7 +638,8 @@ def grid_map_figure(cluster, output_dir):
                 linewidths=0,
             )
             ax.set_title(
-                f"{'Optimal' if cluster == 1 else 'Optimal*'}\nisomorphic zones ({len(index)})"
+                f"{'Optimal' if cluster == 1 else 'Optimal*'}\nisomorphic zones ({len(index)})",
+                fontsize=8,
             )
         elif key == "cost":
             sc = ax.scatter(
@@ -631,8 +653,10 @@ def grid_map_figure(cluster, output_dir):
             )
             j = int(np.argmin(ref_cost))
             ax.scatter(*xy[j], marker="x", s=25, color="#d62728", zorder=5)
-            fig.colorbar(sc, ax=ax, shrink=0.7, label="Cost / min cost")
-            ax.set_title(f"{'Optimal' if cluster == 1 else 'Optimal*'}\ncost")
+            cbar = fig.colorbar(sc, cax=ax.inset_axes([1.03, 0.1, 0.05, 0.8]))
+            cbar.set_label("Cost / min cost", fontsize=7)
+            cbar.ax.tick_params(labelsize=6)
+            ax.set_title(f"{'Optimal' if cluster == 1 else 'Optimal*'}\ncost", fontsize=8)
         else:
             m = not_opt[key]
             ax.scatter(
@@ -663,16 +687,17 @@ def grid_map_figure(cluster, output_dir):
         ax.axis("off")
     import matplotlib as mpl
 
-    cax = fig.add_axes([0.25, 0.02, 0.5, 0.012])
     reference = "optimal" if cluster == 1 else "optimal*"
     fig.colorbar(
         mpl.cm.ScalarMappable(mpl.colors.Normalize(0, vmax), "Reds"),
-        cax=cax,
-        orientation="horizontal",
+        ax=axes,
+        location="bottom",
+        shrink=0.5,
+        aspect=40,
         label=f"Cost increase vs. {reference} (%)",
     )
     number = 16 + cluster
-    fig.suptitle(f"Fig. {number}: cluster {cluster} grid search (stored solutions)", fontsize=9)
+    _caption(fig, number, f"cluster {cluster} grid search; stored solutions")
     return [_save(fig, output_dir, f"figure_{number:02d}")]
 
 

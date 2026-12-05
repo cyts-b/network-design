@@ -153,5 +153,5 @@ EPSG:3857 for drawing.
   - Included as used for the paper's maps.
   - The file carries no source statement. Its attribute schema (`GID_0 = "DEU"`,
     `NAME_0 = "Germany"`) is that of GADM level-0 boundaries, which suggests GADM as its
-    origin.
+    origin. This origin is inferred from the schema, not documented.
 - **Fig. 8** is included as published; see `data/figures/figure_08_original.txt`.
