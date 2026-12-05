@@ -1,0 +1,109 @@
+{
+ "id": "emitters",
+ "kind": "frame",
+ "description": "German EU-ETS industrial CO2 emitters (energy sector removed, >= 50,000 t/yr), with DBSCAN cluster labels",
+ "experiment": {
+  "coordinate_reference_system": "EPSG:3857 (stored as '+init=epsg:3857'); Coordinates_0/1 = original lon/lat (WGS84)",
+  "units": "em_2015, em_2016, em_2017, em_mean in t CO2/yr",
+  "clusters": "spatial_cluster_euc (-1 = noise; 1-5 grid-search clusters; 6 = large graph)"
+ },
+ "paper_refs": [
+  "Sec. 3.2",
+  "Fig. 8",
+  "Fig. 11",
+  "Table 2",
+  "Sec. 4.2"
+ ],
+ "column_encodings": {
+  "ID": "string",
+  "Number": "string",
+  "Operator": "string",
+  "State": "string",
+  "Postcode": "string",
+  "Plant_Location": "string",
+  "em_2015": "float64",
+  "em_2016": "float64",
+  "em_2017": "float64",
+  "Other_act": "string",
+  "Activity": "string",
+  "em_mean": "float64",
+  "Coordinates": "tuple of float64 -> <col>_<position>",
+  "New_cat": "string",
+  "geometry": "geometry -> <col>_x, <col>_y, <col>_wkb",
+  "y": "float64",
+  "x": "float64",
+  "spatial_cluster_euc": "int64",
+  "color_euc": "string",
+  "size": "float64"
+ },
+ "source": {
+  "description": "original file of the publication materials (pandas pickle)",
+  "file": "paper_materials_valency_shuffle/data/emitters_clustered.pkl",
+  "sha256": "7465e66e9ac1debb79934bc7c8edd1714ce5f790c7991c86d6b5192cfd8339ee",
+  "bytes": 78534
+ },
+ "original_object": {
+  "type": "geopandas.geodataframe.GeoDataFrame",
+  "shape": [
+   299,
+   20
+  ],
+  "columns_in_order": [
+   "ID",
+   "Number",
+   "Operator",
+   "State",
+   "Postcode",
+   "Plant_Location",
+   "em_2015",
+   "em_2016",
+   "em_2017",
+   "Other_act",
+   "Activity",
+   "em_mean",
+   "Coordinates",
+   "New_cat",
+   "geometry",
+   "y",
+   "x",
+   "spatial_cluster_euc",
+   "color_euc",
+   "size"
+  ],
+  "geometry_column": "geometry",
+  "crs": "+init=epsg:3857 +no_defs +type=crs"
+ },
+ "tables": {
+  "table": {
+   "rows": 299,
+   "columns": {
+    "index_label": "string",
+    "ID": "string",
+    "Number": "string",
+    "Operator": "string",
+    "State": "string",
+    "Postcode": "string",
+    "Plant_Location": "string",
+    "em_2015": "double",
+    "em_2016": "double",
+    "em_2017": "double",
+    "Other_act": "string",
+    "Activity": "string",
+    "em_mean": "double",
+    "Coordinates_0": "double",
+    "Coordinates_1": "double",
+    "New_cat": "string",
+    "geometry_x": "double",
+    "geometry_y": "double",
+    "geometry_wkb": "binary",
+    "y": "double",
+    "x": "double",
+    "spatial_cluster_euc": "int64",
+    "color_euc": "string",
+    "size": "double"
+   },
+   "bytes": 42709,
+   "sha256": "8916583e37fce62a1e281e6e388dd6279b5a1cf38dd23a806edbfcbde953d395"
+  }
+ }
+}

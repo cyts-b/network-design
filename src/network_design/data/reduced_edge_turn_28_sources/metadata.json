@@ -1,0 +1,383 @@
+{
+ "id": "reduced_edge_turn_28_sources",
+ "kind": "results",
+ "description": "Reduced Edge Turn (RET-ne) and VSRET-ne study on the ten 28-source random networks",
+ "experiment": {
+  "n_sources": 28,
+  "n_instances": 10,
+  "instances": "point sets of random_publi_10_28_sources.pkl (graphs_delta); MST rebuilt",
+  "ne_values": [
+   3,
+   5,
+   7,
+   9,
+   12,
+   15
+  ],
+  "parallelism": "multiprocessing.Pool(4)",
+  "coordinate_reference_system": null
+ },
+ "paper_refs": [
+  "Sec. 4.3",
+  "Fig. 16"
+ ],
+ "note": "Algorithm 'edge' is the full Edge Turn (ET) and 'meta_edge_full' the full VSET; both were run from the same starting trees as the RET-ne and VSRET-ne variants.",
+ "source": {
+  "description": "original file of the publication materials (pandas pickle)",
+  "file": "paper_materials_valency_shuffle/results_paper/random/random_publi_extra_review_28_sources.pkl",
+  "sha256": "8c945b342b89dc805fa39f8b5382138a31d2e7e27ab9e146f4d7e18ffac3faa9",
+  "bytes": 383745
+ },
+ "original_object": {
+  "type": "pandas.core.frame.DataFrame",
+  "shape": [
+   10,
+   42
+  ],
+  "columns_in_order": [
+   "graphs_meta_edge_full",
+   "costs_meta_edge_full",
+   "time_meta_edge_full",
+   "graphs_edge",
+   "costs_edge",
+   "time_edge",
+   "graphs_meta_edge_3",
+   "costs_meta_edge_3",
+   "time_meta_edge_3",
+   "graphs_edge_3",
+   "costs_edge_3",
+   "time_edge_3",
+   "graphs_meta_edge_5",
+   "costs_meta_edge_5",
+   "time_meta_edge_5",
+   "graphs_edge_5",
+   "costs_edge_5",
+   "time_edge_5",
+   "graphs_meta_edge_7",
+   "costs_meta_edge_7",
+   "time_meta_edge_7",
+   "graphs_edge_7",
+   "costs_edge_7",
+   "time_edge_7",
+   "graphs_meta_edge_9",
+   "costs_meta_edge_9",
+   "time_meta_edge_9",
+   "graphs_edge_9",
+   "costs_edge_9",
+   "time_edge_9",
+   "graphs_meta_edge_12",
+   "costs_meta_edge_12",
+   "time_meta_edge_12",
+   "graphs_edge_12",
+   "costs_edge_12",
+   "time_edge_12",
+   "graphs_meta_edge_15",
+   "costs_meta_edge_15",
+   "time_meta_edge_15",
+   "graphs_edge_15",
+   "costs_edge_15",
+   "time_edge_15"
+  ],
+  "geometry_column": null,
+  "crs": null
+ },
+ "algorithms_in_column_order": [
+  "meta_edge_full",
+  "edge",
+  "meta_edge_3",
+  "edge_3",
+  "meta_edge_5",
+  "edge_5",
+  "meta_edge_7",
+  "edge_7",
+  "meta_edge_9",
+  "edge_9",
+  "meta_edge_12",
+  "edge_12",
+  "meta_edge_15",
+  "edge_15"
+ ],
+ "instance_columns": [],
+ "instance_column_encodings": {},
+ "reference_graph_column_for_nodes": "graphs_meta_edge_full",
+ "observed_value_types": {
+  "edge.edge_cap|edge": {
+   "float": 270,
+   "numpy.float64": 10
+  },
+  "edge.edge_cap|edge_12": {
+   "float": 270,
+   "numpy.float64": 10
+  },
+  "edge.edge_cap|edge_15": {
+   "float": 270,
+   "numpy.float64": 10
+  },
+  "edge.edge_cap|edge_3": {
+   "float": 260,
+   "numpy.float64": 20
+  },
+  "edge.edge_cap|edge_5": {
+   "float": 264,
+   "numpy.float64": 16
+  },
+  "edge.edge_cap|edge_7": {
+   "float": 266,
+   "numpy.float64": 14
+  },
+  "edge.edge_cap|edge_9": {
+   "float": 268,
+   "numpy.float64": 12
+  },
+  "edge.edge_cap|meta_edge_12": {
+   "float": 272,
+   "numpy.float64": 8
+  },
+  "edge.edge_cap|meta_edge_15": {
+   "float": 272,
+   "numpy.float64": 8
+  },
+  "edge.edge_cap|meta_edge_3": {
+   "float": 271,
+   "numpy.float64": 9
+  },
+  "edge.edge_cap|meta_edge_5": {
+   "float": 271,
+   "numpy.float64": 9
+  },
+  "edge.edge_cap|meta_edge_7": {
+   "float": 271,
+   "numpy.float64": 9
+  },
+  "edge.edge_cap|meta_edge_9": {
+   "float": 271,
+   "numpy.float64": 9
+  },
+  "edge.edge_cap|meta_edge_full": {
+   "float": 272,
+   "numpy.float64": 8
+  },
+  "edge.weight|edge": {
+   "numpy.float64": 160,
+   "NoneType": 120
+  },
+  "edge.weight|edge_12": {
+   "numpy.float64": 160,
+   "NoneType": 120
+  },
+  "edge.weight|edge_15": {
+   "numpy.float64": 160,
+   "NoneType": 120
+  },
+  "edge.weight|edge_3": {
+   "numpy.float64": 172,
+   "NoneType": 108
+  },
+  "edge.weight|edge_5": {
+   "numpy.float64": 163,
+   "NoneType": 117
+  },
+  "edge.weight|edge_7": {
+   "numpy.float64": 159,
+   "NoneType": 121
+  },
+  "edge.weight|edge_9": {
+   "numpy.float64": 159,
+   "NoneType": 121
+  },
+  "edge.weight|meta_edge_12": {
+   "numpy.float64": 143,
+   "NoneType": 137
+  },
+  "edge.weight|meta_edge_15": {
+   "numpy.float64": 143,
+   "NoneType": 137
+  },
+  "edge.weight|meta_edge_3": {
+   "numpy.float64": 137,
+   "NoneType": 143
+  },
+  "edge.weight|meta_edge_5": {
+   "numpy.float64": 150,
+   "NoneType": 130
+  },
+  "edge.weight|meta_edge_7": {
+   "numpy.float64": 145,
+   "NoneType": 135
+  },
+  "edge.weight|meta_edge_9": {
+   "numpy.float64": 142,
+   "NoneType": 138
+  },
+  "edge.weight|meta_edge_full": {
+   "numpy.float64": 143,
+   "NoneType": 137
+  },
+  "node.cap|edge": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|edge_12": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|edge_15": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|edge_3": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|edge_5": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|edge_7": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|edge_9": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|meta_edge_12": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|meta_edge_15": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|meta_edge_3": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|meta_edge_5": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|meta_edge_7": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|meta_edge_9": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.cap|meta_edge_full": {
+   "float": 280,
+   "numpy.float64": 10
+  },
+  "node.pos.elements|edge": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|edge_12": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|edge_15": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|edge_3": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|edge_5": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|edge_7": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|edge_9": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|meta_edge_12": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|meta_edge_15": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|meta_edge_3": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|meta_edge_5": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|meta_edge_7": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|meta_edge_9": {
+   "tuple(float,float)": 290
+  },
+  "node.pos.elements|meta_edge_full": {
+   "tuple(float,float)": 290
+  }
+ },
+ "tables": {
+  "instances": {
+   "rows": 10,
+   "columns": {
+    "instance": "int32",
+    "index_label": "string"
+   },
+   "bytes": 968,
+   "sha256": "0d93cb0c71421811b0924ec37608dd3241cfc93b82f4c43ba22e18497f3fa96a"
+  },
+  "nodes": {
+   "rows": 290,
+   "columns": {
+    "instance": "int32",
+    "node_order": "int16",
+    "node_label": "string",
+    "node_label_type": "string",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 10907,
+   "sha256": "9da7ffea8f1b51462b7d7bb06aa314f75e12b6cbb551e1fa88528a1ea9020d23"
+  },
+  "node_overrides": {
+   "rows": 0,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "node_order": "int16",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 1378,
+   "sha256": "9f9daf6b0955ad9469ba0ac23cceded2c0ec492dc5d0d7191d66d417340b421a"
+  },
+  "solutions": {
+   "rows": 140,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "cost": "double",
+    "time_s": "double",
+    "color_iso": "string",
+    "not_opt": "bool",
+    "n_edges": "int16"
+   },
+   "bytes": 3991,
+   "sha256": "452123d0e753a536ed7d5344976a0348bf3aae4fd8b72decbbed8eefa688a0ec"
+  },
+  "edges": {
+   "rows": 3920,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "edge_order": "int16",
+    "u": "int16",
+    "v": "int16",
+    "edge_cap": "double",
+    "weight": "double",
+    "adj_pos_u": "int16",
+    "adj_pos_v": "int16"
+   },
+   "bytes": 13071,
+   "sha256": "5e743ab2b0b1aaf7795012dd77cd3d26dc5491ebb916352ed47effcce9a50367"
+  }
+ }
+}

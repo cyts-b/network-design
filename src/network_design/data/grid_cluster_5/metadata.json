@@ -1,0 +1,267 @@
+{
+ "id": "grid_cluster_5",
+ "kind": "results",
+ "description": "Sink-location grid search over German CO2 source cluster 5; one instance per candidate sink location",
+ "experiment": {
+  "cluster": 5,
+  "n_pointsx": 10,
+  "sink_grid": "regular grid (spacing = hull width / n_pointsx) inside convex hull of the merged sources buffered by 50000 coordinate units",
+  "sink_supply": "-sum(em_mean) of the cluster",
+  "co_located_sources": "merged: sources at identical coordinates combined into one node with summed supply (network_design.instances.merge_colocated_sources)",
+  "initial_tree": "Euclidean MST",
+  "parallelism": "multiprocessing.Pool(4)",
+  "coordinate_reference_system": "EPSG:3857 (Web Mercator; inherited from emitters_clustered.pkl, not stored in this file)",
+  "units": "x, y and lengths in EPSG:3857 metres; supplies in t CO2/yr (mean 2015-2017)"
+ },
+ "paper_refs": [
+  "Sec. 3.2",
+  "Table 2",
+  "Table 3",
+  "Fig. 11 (right)",
+  "Fig. 12",
+  "Fig. 21"
+ ],
+ "source": {
+  "description": "original file of the publication materials (pandas pickle)",
+  "file": "paper_materials_valency_shuffle/results_paper/grid_search/grid_dataframe_cluster5.pkl",
+  "sha256": "01c63d8d00314c6ef658895ef0a77992f8d017538e0a6225cd982e14b6d1c71e",
+  "bytes": 2377827
+ },
+ "original_object": {
+  "type": "geopandas.geodataframe.GeoDataFrame",
+  "shape": [
+   65,
+   33
+  ],
+  "columns_in_order": [
+   "geometry",
+   "distance_to_com",
+   "graphs_local",
+   "costs_local",
+   "time_local",
+   "graphs_vns",
+   "costs_vns",
+   "time_vns",
+   "graphs_tabu",
+   "costs_tabu",
+   "time_tabu",
+   "graphs_delta",
+   "costs_delta",
+   "time_delta",
+   "graphs_edge",
+   "costs_edge",
+   "time_edge",
+   "graphs_shuffle_edge",
+   "costs_shuffle_edge",
+   "time_shuffle_edge",
+   "graphs_shuffle_del",
+   "costs_shuffle_del",
+   "time_shuffle_del",
+   "color_iso_delta",
+   "color_iso_edge",
+   "color_iso_vns",
+   "color_iso_tabu",
+   "color_iso_local",
+   "color_iso_shuffle_edge",
+   "color_iso_shuffle_del",
+   "costs_shuffle_local",
+   "graphs_shuffle_local",
+   "time_shuffle_local"
+  ],
+  "geometry_column": "geometry",
+  "crs": null
+ },
+ "algorithms_in_column_order": [
+  "local",
+  "vns",
+  "tabu",
+  "delta",
+  "edge",
+  "shuffle_edge",
+  "shuffle_del",
+  "shuffle_local"
+ ],
+ "instance_columns": [
+  "geometry",
+  "distance_to_com"
+ ],
+ "instance_column_encodings": {
+  "geometry": "geometry -> <col>_x, <col>_y (float64) and <col>_wkb (WKB)",
+  "distance_to_com": "float64"
+ },
+ "reference_graph_column_for_nodes": "graphs_local",
+ "observed_value_types": {
+  "edge.edge_cap|delta": {
+   "float": 2405
+  },
+  "edge.edge_cap|edge": {
+   "float": 2405
+  },
+  "edge.edge_cap|local": {
+   "float": 2405
+  },
+  "edge.edge_cap|shuffle_del": {
+   "float": 2405
+  },
+  "edge.edge_cap|shuffle_edge": {
+   "float": 2405
+  },
+  "edge.edge_cap|shuffle_local": {
+   "float": 2405
+  },
+  "edge.edge_cap|tabu": {
+   "float": 2405
+  },
+  "edge.edge_cap|vns": {
+   "float": 2405
+  },
+  "edge.weight|delta": {
+   "numpy.float64": 2405
+  },
+  "edge.weight|edge": {
+   "numpy.float64": 1408,
+   "NoneType": 997
+  },
+  "edge.weight|local": {
+   "numpy.float64": 2405
+  },
+  "edge.weight|shuffle_del": {
+   "numpy.float64": 2350,
+   "NoneType": 55
+  },
+  "edge.weight|shuffle_edge": {
+   "numpy.float64": 1269,
+   "NoneType": 1136
+  },
+  "edge.weight|shuffle_local": {
+   "numpy.float64": 2339,
+   "NoneType": 66
+  },
+  "edge.weight|tabu": {
+   "numpy.float64": 2405
+  },
+  "edge.weight|vns": {
+   "numpy.float64": 2405
+  },
+  "node.cap|delta": {
+   "float": 2470
+  },
+  "node.cap|edge": {
+   "float": 2470
+  },
+  "node.cap|local": {
+   "float": 2470
+  },
+  "node.cap|shuffle_del": {
+   "float": 2470
+  },
+  "node.cap|shuffle_edge": {
+   "float": 2470
+  },
+  "node.cap|shuffle_local": {
+   "float": 2470
+  },
+  "node.cap|tabu": {
+   "float": 2470
+  },
+  "node.cap|vns": {
+   "float": 2470
+  },
+  "node.pos.elements|delta": {
+   "tuple(float,float)": 2470
+  },
+  "node.pos.elements|edge": {
+   "tuple(float,float)": 2470
+  },
+  "node.pos.elements|local": {
+   "tuple(float,float)": 2470
+  },
+  "node.pos.elements|shuffle_del": {
+   "tuple(float,float)": 2470
+  },
+  "node.pos.elements|shuffle_edge": {
+   "tuple(float,float)": 2470
+  },
+  "node.pos.elements|shuffle_local": {
+   "tuple(float,float)": 2470
+  },
+  "node.pos.elements|tabu": {
+   "tuple(float,float)": 2470
+  },
+  "node.pos.elements|vns": {
+   "tuple(float,float)": 2470
+  }
+ },
+ "tables": {
+  "instances": {
+   "rows": 65,
+   "columns": {
+    "instance": "int32",
+    "index_label": "string",
+    "geometry_x": "double",
+    "geometry_y": "double",
+    "geometry_wkb": "binary",
+    "distance_to_com": "double"
+   },
+   "bytes": 3936,
+   "sha256": "1c4265a6f5662d33d2c89746adaa26e428ee76b66729a44e5874adb3bbe5467a"
+  },
+  "nodes": {
+   "rows": 2470,
+   "columns": {
+    "instance": "int32",
+    "node_order": "int16",
+    "node_label": "string",
+    "node_label_type": "string",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 4840,
+   "sha256": "d6b357dbbfa5f8bbd5220f3fc40ba1c4dd6876e5d97f60b56311b7e5d7bc4dfa"
+  },
+  "node_overrides": {
+   "rows": 0,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "node_order": "int16",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 1378,
+   "sha256": "9f9daf6b0955ad9469ba0ac23cceded2c0ec492dc5d0d7191d66d417340b421a"
+  },
+  "solutions": {
+   "rows": 520,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "cost": "double",
+    "time_s": "double",
+    "color_iso": "string",
+    "not_opt": "bool",
+    "n_edges": "int16"
+   },
+   "bytes": 9622,
+   "sha256": "17e6432bf78c7268e3afef382c47e0f93125e84adb704e470cb188de90d4bca1"
+  },
+  "edges": {
+   "rows": 19240,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "edge_order": "int16",
+    "u": "int16",
+    "v": "int16",
+    "edge_cap": "double",
+    "weight": "double",
+    "adj_pos_u": "int16",
+    "adj_pos_v": "int16"
+   },
+   "bytes": 46848,
+   "sha256": "9ac4371746876b01661e40c2aa0dc052ab68ed961bd73b3877002276fde0801c"
+  }
+ }
+}

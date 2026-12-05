@@ -1,0 +1,305 @@
+{
+ "id": "grid_cluster_1",
+ "kind": "results",
+ "description": "Sink-location grid search over German CO2 source cluster 1; one instance per candidate sink location",
+ "experiment": {
+  "cluster": 1,
+  "n_pointsx": 60,
+  "sink_grid": "regular grid (spacing = hull width / n_pointsx) inside convex hull of the merged sources buffered by 50000 coordinate units",
+  "sink_supply": "-sum(em_mean) of the cluster",
+  "co_located_sources": "merged: sources at identical coordinates combined into one node with summed supply (network_design.instances.merge_colocated_sources)",
+  "initial_tree": "Euclidean MST",
+  "parallelism": "multiprocessing.Pool(4)",
+  "coordinate_reference_system": "EPSG:3857 (Web Mercator; inherited from emitters_clustered.pkl, not stored in this file)",
+  "units": "x, y and lengths in EPSG:3857 metres; supplies in t CO2/yr (mean 2015-2017)"
+ },
+ "paper_refs": [
+  "Sec. 3.2",
+  "Table 2",
+  "Table 3",
+  "Fig. 11 (right)",
+  "Fig. 12",
+  "Fig. 17"
+ ],
+ "source": {
+  "description": "original file of the publication materials (pandas pickle)",
+  "file": "paper_materials_valency_shuffle/results_paper/grid_search/grid_dataframe_cluster1.pkl",
+  "sha256": "2d9329f100af4a968df2e4568d664d45e53b6d3b408cb671978166dbb21eaff3",
+  "bytes": 10388548
+ },
+ "original_object": {
+  "type": "geopandas.geodataframe.GeoDataFrame",
+  "shape": [
+   1666,
+   34
+  ],
+  "columns_in_order": [
+   "graphs_local",
+   "costs_local",
+   "time_local",
+   "graphs_vns",
+   "costs_vns",
+   "time_vns",
+   "graphs_tabu",
+   "costs_tabu",
+   "time_tabu",
+   "graphs_delta",
+   "costs_delta",
+   "time_delta",
+   "graphs_edge",
+   "costs_edge",
+   "time_edge",
+   "graphs_shuffle_edge",
+   "costs_shuffle_edge",
+   "time_shuffle_edge",
+   "graphs_shuffle_del",
+   "costs_shuffle_del",
+   "time_shuffle_del",
+   "graphs_shuffle_local",
+   "costs_shuffle_local",
+   "time_shuffle_local",
+   "graphs_delta2",
+   "costs_delta2",
+   "time_delta2",
+   "graphs_edge2",
+   "costs_edge2",
+   "time_edge2",
+   "graphs_opt",
+   "costs_opt",
+   "time_opt",
+   "geometry"
+  ],
+  "geometry_column": "geometry",
+  "crs": null
+ },
+ "algorithms_in_column_order": [
+  "local",
+  "vns",
+  "tabu",
+  "delta",
+  "edge",
+  "shuffle_edge",
+  "shuffle_del",
+  "shuffle_local",
+  "delta2",
+  "edge2",
+  "opt"
+ ],
+ "instance_columns": [
+  "geometry"
+ ],
+ "instance_column_encodings": {
+  "geometry": "geometry -> <col>_x, <col>_y (float64) and <col>_wkb (WKB)"
+ },
+ "reference_graph_column_for_nodes": "graphs_local",
+ "observed_value_types": {
+  "edge.edge_cap|delta": {
+   "float": 6664
+  },
+  "edge.edge_cap|delta2": {
+   "float": 6664
+  },
+  "edge.edge_cap|edge": {
+   "float": 6664
+  },
+  "edge.edge_cap|edge2": {
+   "float": 6664
+  },
+  "edge.edge_cap|local": {
+   "float": 6664
+  },
+  "edge.edge_cap|opt": {
+   "float": 6664
+  },
+  "edge.edge_cap|shuffle_del": {
+   "float": 6664
+  },
+  "edge.edge_cap|shuffle_edge": {
+   "float": 6664
+  },
+  "edge.edge_cap|shuffle_local": {
+   "float": 6664
+  },
+  "edge.edge_cap|tabu": {
+   "float": 6664
+  },
+  "edge.edge_cap|vns": {
+   "float": 6664
+  },
+  "edge.weight|delta": {
+   "numpy.float64": 6664
+  },
+  "edge.weight|delta2": {
+   "numpy.float64": 6664
+  },
+  "edge.weight|edge": {
+   "numpy.float64": 4917,
+   "NoneType": 1747
+  },
+  "edge.weight|edge2": {
+   "numpy.float64": 3947,
+   "NoneType": 2717
+  },
+  "edge.weight|local": {
+   "numpy.float64": 6664
+  },
+  "edge.weight|opt": {
+   "NoneType": 6664
+  },
+  "edge.weight|shuffle_del": {
+   "numpy.float64": 6662,
+   "NoneType": 2
+  },
+  "edge.weight|shuffle_edge": {
+   "numpy.float64": 4915,
+   "NoneType": 1749
+  },
+  "edge.weight|shuffle_local": {
+   "numpy.float64": 6662,
+   "NoneType": 2
+  },
+  "edge.weight|tabu": {
+   "numpy.float64": 6664
+  },
+  "edge.weight|vns": {
+   "numpy.float64": 6664
+  },
+  "node.cap|delta": {
+   "float": 8330
+  },
+  "node.cap|delta2": {
+   "float": 8330
+  },
+  "node.cap|edge": {
+   "float": 8330
+  },
+  "node.cap|edge2": {
+   "float": 8330
+  },
+  "node.cap|local": {
+   "float": 8330
+  },
+  "node.cap|opt": {
+   "float": 8330
+  },
+  "node.cap|shuffle_del": {
+   "float": 8330
+  },
+  "node.cap|shuffle_edge": {
+   "float": 8330
+  },
+  "node.cap|shuffle_local": {
+   "float": 8330
+  },
+  "node.cap|tabu": {
+   "float": 8330
+  },
+  "node.cap|vns": {
+   "float": 8330
+  },
+  "node.pos.elements|delta": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|delta2": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|edge": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|edge2": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|local": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|opt": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|shuffle_del": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|shuffle_edge": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|shuffle_local": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|tabu": {
+   "tuple(float,float)": 8330
+  },
+  "node.pos.elements|vns": {
+   "tuple(float,float)": 8330
+  }
+ },
+ "tables": {
+  "instances": {
+   "rows": 1666,
+   "columns": {
+    "instance": "int32",
+    "index_label": "string",
+    "geometry_x": "double",
+    "geometry_y": "double",
+    "geometry_wkb": "binary"
+   },
+   "bytes": 16254,
+   "sha256": "595b9ec25dbbd97f96f9e2731275eff3814ee3c9e36003e723969219a7494fe7"
+  },
+  "nodes": {
+   "rows": 8330,
+   "columns": {
+    "instance": "int32",
+    "node_order": "int16",
+    "node_label": "string",
+    "node_label_type": "string",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 15532,
+   "sha256": "53df887902537704335411ed631b37ff5c723501313e7ef3af73913336d900e9"
+  },
+  "node_overrides": {
+   "rows": 0,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "node_order": "int16",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 1378,
+   "sha256": "9f9daf6b0955ad9469ba0ac23cceded2c0ec492dc5d0d7191d66d417340b421a"
+  },
+  "solutions": {
+   "rows": 18326,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "cost": "double",
+    "time_s": "double",
+    "color_iso": "string",
+    "not_opt": "bool",
+    "n_edges": "int16"
+   },
+   "bytes": 102884,
+   "sha256": "c71d0efae764c5e4bef95469457807ab40a69c67e01fb68bc0db65b342dc2d83"
+  },
+  "edges": {
+   "rows": 73304,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "edge_order": "int16",
+    "u": "int16",
+    "v": "int16",
+    "edge_cap": "double",
+    "weight": "double",
+    "adj_pos_u": "int16",
+    "adj_pos_v": "int16"
+   },
+   "bytes": 62658,
+   "sha256": "602372dfc52865d154c845142a2fb5a7ecb616448bf1ebc8133988cff91ddbdd"
+  }
+ }
+}

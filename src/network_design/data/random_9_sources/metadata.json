@@ -1,0 +1,300 @@
+{
+ "id": "random_9_sources",
+ "kind": "results",
+ "description": "Randomly generated networks: 9 sources + 1 sink, 200 instances",
+ "experiment": {
+  "n_sources": 9,
+  "n_instances": 200,
+  "instance_seed": "random.seed(9) before generating the 200 instances (Python random module)",
+  "positions": "sources and sink uniform on the unit square [0,1)^2",
+  "supplies": "C = (100*U)^3, U ~ U[0,1); sink C = -sum(sources)",
+  "initial_tree": "Euclidean minimum spanning tree (networkx.minimum_spanning_tree)",
+  "cost_function": "f**0.6 * Euclidean length",
+  "parallelism": "multiprocessing.Pool(6)",
+  "coordinate_reference_system": null,
+  "units": "dimensionless (unit square; supplies scaled as in paper Sec. 3.1)"
+ },
+ "paper_refs": [
+  "Sec. 3.1",
+  "Fig. 10",
+  "Fig. 14",
+  "Table 4"
+ ],
+ "source": {
+  "description": "original file of the publication materials (pandas pickle)",
+  "file": "paper_materials_valency_shuffle/results_paper/random/random_publi_200_9_sources.pkl",
+  "sha256": "090b6ec1c8bd2919d0ffb2b5432ef9899fafe9f5986d7d359a5a7d5bb80a205e",
+  "bytes": 2089345
+ },
+ "original_object": {
+  "type": "pandas.core.frame.DataFrame",
+  "shape": [
+   200,
+   30
+  ],
+  "columns_in_order": [
+   "graphs_local",
+   "costs_local",
+   "time_local",
+   "graphs_vns",
+   "costs_vns",
+   "time_vns",
+   "graphs_tabu",
+   "costs_tabu",
+   "time_tabu",
+   "graphs_delta",
+   "costs_delta",
+   "time_delta",
+   "graphs_delta2",
+   "costs_delta2",
+   "time_delta2",
+   "graphs_edge",
+   "costs_edge",
+   "time_edge",
+   "graphs_edge2",
+   "costs_edge2",
+   "time_edge2",
+   "graphs_shuffle_edge",
+   "costs_shuffle_edge",
+   "time_shuffle_edge",
+   "graphs_shuffle_del",
+   "costs_shuffle_del",
+   "time_shuffle_del",
+   "graphs_shuffle_local",
+   "costs_shuffle_local",
+   "time_shuffle_local"
+  ],
+  "geometry_column": null,
+  "crs": null
+ },
+ "algorithms_in_column_order": [
+  "local",
+  "vns",
+  "tabu",
+  "delta",
+  "delta2",
+  "edge",
+  "edge2",
+  "shuffle_edge",
+  "shuffle_del",
+  "shuffle_local"
+ ],
+ "instance_columns": [],
+ "instance_column_encodings": {},
+ "reference_graph_column_for_nodes": "graphs_local",
+ "observed_value_types": {
+  "edge.edge_cap|delta": {
+   "float": 1656,
+   "numpy.float64": 144
+  },
+  "edge.edge_cap|delta2": {
+   "float": 1662,
+   "numpy.float64": 138
+  },
+  "edge.edge_cap|edge": {
+   "float": 1655,
+   "numpy.float64": 145
+  },
+  "edge.edge_cap|edge2": {
+   "float": 1659,
+   "numpy.float64": 141
+  },
+  "edge.edge_cap|local": {
+   "float": 1659,
+   "numpy.float64": 141
+  },
+  "edge.edge_cap|shuffle_del": {
+   "float": 1662,
+   "numpy.float64": 138
+  },
+  "edge.edge_cap|shuffle_edge": {
+   "float": 1662,
+   "numpy.float64": 138
+  },
+  "edge.edge_cap|shuffle_local": {
+   "float": 1662,
+   "numpy.float64": 138
+  },
+  "edge.edge_cap|tabu": {
+   "float": 1660,
+   "numpy.float64": 140
+  },
+  "edge.edge_cap|vns": {
+   "float": 1659,
+   "numpy.float64": 141
+  },
+  "edge.weight|delta": {
+   "numpy.float64": 1800
+  },
+  "edge.weight|delta2": {
+   "numpy.float64": 1800
+  },
+  "edge.weight|edge": {
+   "numpy.float64": 1242,
+   "NoneType": 558
+  },
+  "edge.weight|edge2": {
+   "numpy.float64": 1158,
+   "NoneType": 642
+  },
+  "edge.weight|local": {
+   "numpy.float64": 1800
+  },
+  "edge.weight|shuffle_del": {
+   "numpy.float64": 1755,
+   "NoneType": 45
+  },
+  "edge.weight|shuffle_edge": {
+   "numpy.float64": 1189,
+   "NoneType": 611
+  },
+  "edge.weight|shuffle_local": {
+   "numpy.float64": 1771,
+   "NoneType": 29
+  },
+  "edge.weight|tabu": {
+   "numpy.float64": 1800
+  },
+  "edge.weight|vns": {
+   "numpy.float64": 1800
+  },
+  "node.cap|delta": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|delta2": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|edge": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|edge2": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|local": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|shuffle_del": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|shuffle_edge": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|shuffle_local": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|tabu": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.cap|vns": {
+   "float": 1800,
+   "numpy.float64": 200
+  },
+  "node.pos.elements|delta": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|delta2": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|edge": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|edge2": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|local": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|shuffle_del": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|shuffle_edge": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|shuffle_local": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|tabu": {
+   "tuple(float,float)": 2000
+  },
+  "node.pos.elements|vns": {
+   "tuple(float,float)": 2000
+  }
+ },
+ "tables": {
+  "instances": {
+   "rows": 200,
+   "columns": {
+    "instance": "int32",
+    "index_label": "string"
+   },
+   "bytes": 1825,
+   "sha256": "ead1a90005a8ae3a61bc55eaed91b822d36b6c4014349d42d9b91b32e032ddd1"
+  },
+  "nodes": {
+   "rows": 2000,
+   "columns": {
+    "instance": "int32",
+    "node_order": "int16",
+    "node_label": "string",
+    "node_label_type": "string",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 57239,
+   "sha256": "14f3158497647ff3cf730825bce7ff464e3ed4e0c46cd5a5ee9e6cdcfa1bc5ed"
+  },
+  "node_overrides": {
+   "rows": 0,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "node_order": "int16",
+    "x": "double",
+    "y": "double",
+    "cap": "double"
+   },
+   "bytes": 1378,
+   "sha256": "9f9daf6b0955ad9469ba0ac23cceded2c0ec492dc5d0d7191d66d417340b421a"
+  },
+  "solutions": {
+   "rows": 2000,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "cost": "double",
+    "time_s": "double",
+    "color_iso": "string",
+    "not_opt": "bool",
+    "n_edges": "int16"
+   },
+   "bytes": 18275,
+   "sha256": "6e7499b20ff7e2b96df3c3331dcf6ba6395b652cda0e4e8c891cb900c0954dc6"
+  },
+  "edges": {
+   "rows": 18000,
+   "columns": {
+    "instance": "int32",
+    "algorithm": "string",
+    "edge_order": "int16",
+    "u": "int16",
+    "v": "int16",
+    "edge_cap": "double",
+    "weight": "double",
+    "adj_pos_u": "int16",
+    "adj_pos_v": "int16"
+   },
+   "bytes": 85743,
+   "sha256": "779975ed0e2c4fd4cd936b1f8dfea82c55a693372858cf2b77045c149c727d90"
+  }
+ }
+}
