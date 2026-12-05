@@ -1,0 +1,62 @@
+[project]
+name = "network-design"
+version = "1.0.0"
+description = "Heuristic and metaheuristic methods for minimum-cost pipeline network design, with the research data of Yeates et al. (2021)"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Christopher Yeates" }]
+keywords = [
+    "network design",
+    "minimum-cost tree",
+    "concave cost",
+    "pipeline",
+    "CO2 transport",
+    "metaheuristics",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "networkx>=3.4",
+    "numpy>=2.0",
+    "pyarrow>=17",
+]
+
+[project.optional-dependencies]
+# Figures of the publication
+plot = ["matplotlib>=3.9"]
+# Sink grids of the spatial instances (buffered convex hull)
+spatial = ["shapely>=2.0"]
+
+[project.scripts]
+network-design = "network_design.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/network_design"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "CITATION.cff", "pyproject.toml", "uv.lock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not extended'"
+markers = [
+    "extended: full regression collection against the stored research datasets (opt-in: pytest -m extended)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
