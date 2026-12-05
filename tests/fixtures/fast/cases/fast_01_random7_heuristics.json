@@ -1,0 +1,724 @@
+{
+ "id": "fast_01_random7_heuristics",
+ "dataset": "random_7_sources",
+ "instance": 3,
+ "n_nodes": 8,
+ "sink_order": 7,
+ "selection": {
+  "reason": "int labels; VSET differs from ET and VSLS differs from LS, so the high-valency transfers change the result",
+  "rule": "smallest instance id in random_7_sources whose five heuristic results reproduce the stored topologies, with VSET topology != ET topology and VSLS topology != LS topology"
+ },
+ "nodes": [
+  {
+   "order": 0,
+   "label": "1",
+   "label_type": "int",
+   "x": 0.6641522054746745,
+   "y": 0.060669427597219716,
+   "cap": 453397.2236605754,
+   "cap_type": "float"
+  },
+  {
+   "order": 1,
+   "label": "2",
+   "label_type": "int",
+   "x": 0.7014920213044239,
+   "y": 0.6471288545276688,
+   "cap": 2163.7187388653324,
+   "cap_type": "float"
+  },
+  {
+   "order": 2,
+   "label": "3",
+   "label_type": "int",
+   "x": 0.9930959394666341,
+   "y": 0.8219247866097149,
+   "cap": 15182.034512636732,
+   "cap_type": "float"
+  },
+  {
+   "order": 3,
+   "label": "4",
+   "label_type": "int",
+   "x": 0.28459553209414923,
+   "y": 0.3857914424467108,
+   "cap": 59753.405661431265,
+   "cap_type": "float"
+  },
+  {
+   "order": 4,
+   "label": "5",
+   "label_type": "int",
+   "x": 0.6686527158841882,
+   "y": 0.02256292805558857,
+   "cap": 661737.1569710199,
+   "cap_type": "float"
+  },
+  {
+   "order": 5,
+   "label": "6",
+   "label_type": "int",
+   "x": 0.46169528629976586,
+   "y": 0.16804837890654456,
+   "cap": 523.2422781312488,
+   "cap_type": "float"
+  },
+  {
+   "order": 6,
+   "label": "7",
+   "label_type": "int",
+   "x": 0.11709579448173191,
+   "y": 0.058954419331310404,
+   "cap": 90632.23696838858,
+   "cap_type": "float"
+  },
+  {
+   "order": 7,
+   "label": "0",
+   "label_type": "int",
+   "x": 0.5494399091440374,
+   "y": 0.8833838264415125,
+   "cap": -1283389.0187910486,
+   "cap_type": "numpy.float64"
+  }
+ ],
+ "initial_tree": {
+  "edges": [
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "edge_cap": [
+   661737.1569710199,
+   1115134.3806315954,
+   1283389.0187910486,
+   15182.034512636732,
+   1266043.2655395465,
+   1206289.8598781151,
+   90632.23696838858
+  ],
+  "edge_cap_hex": [
+   "0x1.431d2505e816ap+19",
+   "0x1.103fe6171127ep+20",
+   "0x1.3953d04cf7d7bp+20",
+   "0x1.da7046ae8fb08p+13",
+   "0x1.3517b43fa6654p+20",
+   "0x1.26811dc20f8dfp+20",
+   "0x1.62083ca9f5d72p+16"
+  ],
+  "edge_cap_type": [
+   "float",
+   "float",
+   "numpy.float64",
+   "float",
+   "numpy.float64",
+   "numpy.float64",
+   "float"
+  ],
+  "weight": [
+   0.03837134218739913,
+   0.22917033688085775,
+   0.28095596908847803,
+   0.3399800920053765,
+   0.4920365084717039,
+   0.28067127508804085,
+   0.3614558088854709
+  ],
+  "weight_hex": [
+   "0x1.3a5689798d590p-5",
+   "0x1.d55741f0eec50p-3",
+   "0x1.1fb2ebeb676c9p-2",
+   "0x1.5c23bdc1d1102p-2",
+   "0x1.f7d86b214bc56p-2",
+   "0x1.1f684a6db811bp-2",
+   "0x1.722178b873050p-2"
+  ],
+  "adjacency": [
+   [
+    4,
+    5
+   ],
+   [
+    7,
+    2,
+    3
+   ],
+   [
+    1
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    0
+   ],
+   [
+    0,
+    3,
+    6
+   ],
+   [
+    5
+   ],
+   [
+    1
+   ]
+  ],
+  "fp_set": "b57f51902b8e06a76304e35d0c679a06db13748459dc3298f517f36e6bdb5c1f",
+  "fp_ordered": "f4d397024ba47e392ada23243aa48b0ef047fd0568b0b8203b3d1bf4fe4fa98a",
+  "cost_recomputed": 6349.933400660904,
+  "cost_recomputed_hex": "0x1.8cdeef35880a6p+12"
+ },
+ "parameters": {
+  "cost": "sum over edges of edge_cap ** 0.6 * length",
+  "cost_exponent": 0.6,
+  "length": "sqrt((y2 - y1)**2 + (x2 - x1)**2) in instance coordinates (unit square; EPSG:3857 metres for grid instances)",
+  "starting_tree": "complete Euclidean graph over the nodes in order; networkx minimum_spanning_tree (Kruskal, stable sort by weight); leaf-peeling flows",
+  "edge_turn_recursive_level": 2,
+  "high_valency_shuffle": {
+   "high_valency": "degree > 2",
+   "candidates": "4 nearest nodes by Euclidean length",
+   "reattachment": "an isolated high-valency node is reattached to its nearest node (nodes_ij[0])"
+  }
+ },
+ "tolerances": {
+  "topology": "exact equality of the undirected edge set (node_order indices)",
+  "cost_rtol": 1e-12,
+  "flow_abs_bound": "n * 2**-53 * sum(|cap|) per edge, against subtree supply sums",
+  "bitwise": "cost_recomputed_hex and edge_cap_hex are bitwise results of the implementation used for the publication (revision 3fb3a5a) on the recording platform (see provenance); other platforms or library versions should compare costs with cost_rtol"
+ },
+ "expected": {
+  "local": {
+   "function": "local_search",
+   "edges": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "edge_cap": [
+    661737.1569710199,
+    150908.88490795108,
+    1266043.2655395465,
+    2163.7187388653324,
+    15182.034512636732,
+    59753.405661431265,
+    90632.23696838858
+   ],
+   "edge_cap_hex": [
+    "0x1.431d2505e816ap+19",
+    "0x1.26be7144a9eafp+17",
+    "0x1.3517b43fa6654p+20",
+    "0x1.0e76ffe8a61efp+11",
+    "0x1.da7046ae8fb08p+13",
+    "0x1.d2d2cfb2dae91p+15",
+    "0x1.62083ca9f5d72p+16"
+   ],
+   "cost_recomputed": 4941.8791511315885,
+   "cost_recomputed_hex": "0x1.34de1100c6e6ap+12",
+   "cost_stored": 4941.8791511315885,
+   "cost_stored_hex": "0x1.34de1100c6e6ap+12",
+   "regression_classification": "exact",
+   "topology_optimal": false,
+   "time_s_recomputed": 0.19155144691467285,
+   "time_s_stored": 0.21442627906799316
+  },
+  "edge": {
+   "function": "edge_turn",
+   "edges": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "edge_cap": [
+    661737.1569710199,
+    150908.88490795108,
+    1266043.2655395465,
+    2163.7187388653324,
+    15182.034512636732,
+    59753.405661431265,
+    90632.23696838858
+   ],
+   "edge_cap_hex": [
+    "0x1.431d2505e816ap+19",
+    "0x1.26be7144a9eafp+17",
+    "0x1.3517b43fa6654p+20",
+    "0x1.0e76ffe8a61efp+11",
+    "0x1.da7046ae8fb08p+13",
+    "0x1.d2d2cfb2dae91p+15",
+    "0x1.62083ca9f5d72p+16"
+   ],
+   "cost_recomputed": 4941.8791511315885,
+   "cost_recomputed_hex": "0x1.34de1100c6e6ap+12",
+   "cost_stored": 4941.8791511315885,
+   "cost_stored_hex": "0x1.34de1100c6e6ap+12",
+   "regression_classification": "exact",
+   "topology_optimal": false,
+   "time_s_recomputed": 0.05486440658569336,
+   "time_s_stored": 0.08776497840881348
+  },
+  "edge2": {
+   "function": "edge_turn_recursive",
+   "edges": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "edge_cap": [
+    523.2422781312488,
+    1115657.6229097266,
+    661737.1569710199,
+    2163.7187388653324,
+    15182.034512636732,
+    150385.64262981983,
+    90632.23696838858
+   ],
+   "edge_cap_hex": [
+    "0x1.059f02f8451ffp+9",
+    "0x1.106099f770308p+20",
+    "0x1.431d2505e816ap+19",
+    "0x1.0e76ffe8a61efp+11",
+    "0x1.da7046ae8fb08p+13",
+    "0x1.25b8d241b1a5dp+17",
+    "0x1.62083ca9f5d72p+16"
+   ],
+   "cost_recomputed": 4899.4174161294595,
+   "cost_recomputed_hex": "0x1.3236adbc890dap+12",
+   "cost_stored": 4899.4174161294595,
+   "cost_stored_hex": "0x1.3236adbc890dap+12",
+   "regression_classification": "exact",
+   "topology_optimal": true,
+   "time_s_recomputed": 3.383958101272583,
+   "time_s_stored": 7.821788787841797
+  },
+  "shuffle_local": {
+   "function": "high_valency_shuffle_local_search",
+   "edges": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "edge_cap": [
+    661737.1569710199,
+    1115657.6229097266,
+    523.2422781312488,
+    2163.7187388653324,
+    15182.034512636732,
+    150385.64262981983,
+    90632.23696838858
+   ],
+   "edge_cap_hex": [
+    "0x1.431d2505e816ap+19",
+    "0x1.106099f770308p+20",
+    "0x1.059f02f8451ffp+9",
+    "0x1.0e76ffe8a61efp+11",
+    "0x1.da7046ae8fb08p+13",
+    "0x1.25b8d241b1a5dp+17",
+    "0x1.62083ca9f5d72p+16"
+   ],
+   "cost_recomputed": 4899.4174161294595,
+   "cost_recomputed_hex": "0x1.3236adbc890dap+12",
+   "cost_stored": 4899.4174161294595,
+   "cost_stored_hex": "0x1.3236adbc890dap+12",
+   "regression_classification": "exact",
+   "topology_optimal": true,
+   "time_s_recomputed": 3.209099531173706,
+   "time_s_stored": 7.119182348251343
+  },
+  "shuffle_edge": {
+   "function": "high_valency_shuffle_edge_turn",
+   "edges": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "edge_cap": [
+    661737.1569710199,
+    1115657.6229097266,
+    523.2422781312488,
+    2163.7187388653324,
+    15182.034512636732,
+    150385.64262981983,
+    90632.23696838858
+   ],
+   "edge_cap_hex": [
+    "0x1.431d2505e816ap+19",
+    "0x1.106099f770308p+20",
+    "0x1.059f02f8451ffp+9",
+    "0x1.0e76ffe8a61efp+11",
+    "0x1.da7046ae8fb08p+13",
+    "0x1.25b8d241b1a5dp+17",
+    "0x1.62083ca9f5d72p+16"
+   ],
+   "cost_recomputed": 4899.4174161294595,
+   "cost_recomputed_hex": "0x1.3236adbc890dap+12",
+   "cost_stored": 4899.4174161294595,
+   "cost_stored_hex": "0x1.3236adbc890dap+12",
+   "regression_classification": "exact",
+   "topology_optimal": true,
+   "time_s_recomputed": 1.3792755603790283,
+   "time_s_stored": 3.3422160148620605
+  }
+ },
+ "optimum": {
+  "source": "stored exhaustive Prüfer enumeration of the published runs ('opt')",
+  "edges": [
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ]
+  ],
+  "cost_stored": 4899.4174161294595,
+  "cost_stored_hex": "0x1.3236adbc890dap+12"
+ },
+ "provenance": {
+  "recovered_data": {
+   "dataset": "publication/random_7_sources",
+   "sha256": {
+    "nodes.parquet": "a77b235456fd54b3667aeb669c05fc9fec17d2e143a9cf41f8751242ab920533",
+    "edges.parquet": "e4e45dc2ee7c5494f3c0c1db74b638c3a92f5463ca78812777f9d5f15b369273",
+    "solutions.parquet": "84263cf8a4d90f36429a6b91c7df1f4cb9a4f33b04b2336c714665e504bf1862",
+    "metadata.json": "18f7f38a2ef399ad0697aa9600ffd8994c05ccdb3c136c3f8c9afa3df4dc72ef"
+   }
+  },
+  "stored_values": "cost_stored*, optimum: stored results of the published runs (research datasets)",
+  "recomputed_values": {
+   "revision": "3fb3a5a1570ba9cd9767c8f7b0d3fae24c592460",
+   "python": "3.8.20",
+   "packages": {
+    "numpy": "1.21.6",
+    "networkx": "2.5.1",
+    "pandas": "1.3.5",
+    "pyarrow": "12.0.1"
+   },
+   "platform": "Linux x86_64, glibc 2.39",
+   "cpu": "AMD Ryzen 7 5800U with Radeon Graphics",
+   "PYTHONHASHSEED": "0",
+   "note": "initial_tree, edges, edge_cap, cost_recomputed: the implementation used for the publication (revision 3fb3a5a) run on the recording platform"
+  }
+ }
+}

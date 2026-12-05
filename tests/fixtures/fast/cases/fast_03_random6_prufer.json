@@ -1,0 +1,301 @@
+{
+ "id": "fast_03_random6_prufer",
+ "dataset": "random_6_sources",
+ "instance": 0,
+ "n_nodes": 7,
+ "sink_order": 6,
+ "selection": {
+  "reason": "exhaustive optimum (Prufer enumeration, 7 nodes)",
+  "rule": "smallest instance id of the Prufer regression sample (instance % 20 == 0) classified exact"
+ },
+ "nodes": [
+  {
+   "order": 0,
+   "label": "1",
+   "label_type": "int",
+   "x": 0.793340083761663,
+   "y": 0.8219540423197268,
+   "cap": 388737.02710454876,
+   "cap_type": "float"
+  },
+  {
+   "order": 1,
+   "label": "2",
+   "label_type": "int",
+   "x": 0.4850346279309453,
+   "y": 0.2616214829446579,
+   "cap": 70961.25602143414,
+   "cap_type": "float"
+  },
+  {
+   "order": 2,
+   "label": "3",
+   "label_type": "int",
+   "x": 0.00045171488507100843,
+   "y": 0.6628185628837676,
+   "cap": 155986.05429389537,
+   "cap_type": "float"
+  },
+  {
+   "order": 3,
+   "label": "4",
+   "label_type": "int",
+   "x": 0.470254257064445,
+   "y": 0.7597306350978931,
+   "cap": 317286.77182307554,
+   "cap_type": "float"
+  },
+  {
+   "order": 4,
+   "label": "5",
+   "label_type": "int",
+   "x": 0.37316037207384156,
+   "y": 0.7701398359379902,
+   "cap": 7187.3670444479285,
+   "cap_type": "float"
+  },
+  {
+   "order": 5,
+   "label": "6",
+   "label_type": "int",
+   "x": 0.27269808567197074,
+   "y": 0.8019154831626036,
+   "cap": 169677.37448342197,
+   "cap_type": "float"
+  },
+  {
+   "order": 6,
+   "label": "0",
+   "label_type": "int",
+   "x": 0.8051240498489732,
+   "y": 0.26552105443850205,
+   "cap": -1109835.8507708237,
+   "cap_type": "numpy.float64"
+  }
+ ],
+ "initial_tree": {
+  "edges": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "edge_cap": [
+   388737.02710454876,
+   1109835.8507708237,
+   1038874.5947493896,
+   155986.05429389537,
+   332850.7958217653,
+   325663.42877731734
+  ],
+  "edge_cap_hex": [
+   "0x1.7ba041bc14b7ap+18",
+   "0x1.0ef4bd9cc1de0p+20",
+   "0x1.fb4353082fdf3p+19",
+   "0x1.30a906f31a348p+17",
+   "0x1.450cb2eebe69ep+18",
+   "0x1.3e07db71166adp+18"
+  ],
+  "edge_cap_type": [
+   "float",
+   "numpy.float64",
+   "numpy.float64",
+   "float",
+   "numpy.float64",
+   "float"
+  ],
+  "weight": [
+   0.3290231052964501,
+   0.3201131748017455,
+   0.49832839255030015,
+   0.30572216085474563,
+   0.09765026351576328,
+   0.10536775002644123
+  ],
+  "weight_hex": [
+   "0x1.50eb6ed381a81p-2",
+   "0x1.47cbbf832b3dep-2",
+   "0x1.fe49cc52afe98p-2",
+   "0x1.390f3aea2263dp-2",
+   "0x1.8ff9b903ef8e4p-4",
+   "0x1.af961806aaac5p-4"
+  ],
+  "adjacency": [
+   [
+    3
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    5
+   ],
+   [
+    0,
+    1,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    1
+   ]
+  ],
+  "fp_set": "be61d6642e1eec9830e1fa45964e5e84e4385eec6158fb2708b3ce9f78ec023f",
+  "fp_ordered": "5e33fa648575a990c96e442e96fe3949e6dc113416d0d7957f10465d181e7012",
+  "cost_recomputed": 4943.563117706729,
+  "cost_recomputed_hex": "0x1.34f90287b6633p+12"
+ },
+ "parameters": {
+  "cost": "sum over edges of edge_cap ** 0.6 * length",
+  "cost_exponent": 0.6,
+  "length": "sqrt((y2 - y1)**2 + (x2 - x1)**2) in instance coordinates (unit square; EPSG:3857 metres for grid instances)",
+  "starting_tree": "complete Euclidean graph over the nodes in order; networkx minimum_spanning_tree (Kruskal, stable sort by weight); leaf-peeling flows",
+  "edge_turn_recursive_level": 2,
+  "high_valency_shuffle": {
+   "high_valency": "degree > 2",
+   "candidates": "4 nearest nodes by Euclidean length",
+   "reattachment": "an isolated high-valency node is reattached to its nearest node (nodes_ij[0])"
+  }
+ },
+ "tolerances": {
+  "topology": "exact equality of the undirected edge set (node_order indices)",
+  "cost_rtol": 1e-12,
+  "flow_abs_bound": "n * 2**-53 * sum(|cap|) per edge, against subtree supply sums",
+  "bitwise": "cost_recomputed_hex and edge_cap_hex are bitwise results of the implementation used for the publication (revision 3fb3a5a) on the recording platform (see provenance); other platforms or library versions should compare costs with cost_rtol"
+ },
+ "expected": {
+  "opt": {
+   "function": "optimal_from_prufer_sequence",
+   "edges": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "edge_cap": [
+    388737.02710454876,
+    70961.25602143414,
+    155986.05429389537,
+    332850.79582176526,
+    650137.5676448408,
+    325663.42877731734
+   ],
+   "edge_cap_hex": [
+    "0x1.7ba041bc14b7ap+18",
+    "0x1.1531418a9ee6bp+16",
+    "0x1.30a906f31a348p+17",
+    "0x1.450cb2eebe69dp+18",
+    "0x1.3d73322a25836p+19",
+    "0x1.3e07db71166adp+18"
+   ],
+   "cost_recomputed": 4167.086054127531,
+   "cost_recomputed_hex": "0x1.0471607a4af6ep+12",
+   "cost_stored": 4167.086054127531,
+   "cost_stored_hex": "0x1.0471607a4af6ep+12",
+   "regression_classification": "exact",
+   "topology_optimal": null,
+   "time_s_recomputed": 5.531716823577881,
+   "time_s_stored": 14.046964883804321
+  }
+ },
+ "provenance": {
+  "recovered_data": {
+   "dataset": "publication/random_6_sources",
+   "sha256": {
+    "nodes.parquet": "99677cb44a231796501cdd6b719b4bfe04f54af9332f3b444f216239c8b1d10c",
+    "edges.parquet": "d2c9b3ee6a6320de43f81e8c779b21f676cce9798869c53acf8684852e7996a9",
+    "solutions.parquet": "e476b21e67d5f54f5592dcbf980859f3ce8bcac04f105ae655b3b107b31b85a7",
+    "metadata.json": "a5bfb22f3e4b3b246ea7c576b40e7fbe33d62301901c35abbce6e4832a3add1f"
+   }
+  },
+  "stored_values": "cost_stored*, optimum: stored results of the published runs (research datasets)",
+  "recomputed_values": {
+   "revision": "3fb3a5a1570ba9cd9767c8f7b0d3fae24c592460",
+   "python": "3.8.20",
+   "packages": {
+    "numpy": "1.21.6",
+    "networkx": "2.5.1",
+    "pandas": "1.3.5",
+    "pyarrow": "12.0.1"
+   },
+   "platform": "Linux x86_64, glibc 2.39",
+   "cpu": "AMD Ryzen 7 5800U with Radeon Graphics",
+   "PYTHONHASHSEED": "0",
+   "note": "initial_tree, edges, edge_cap, cost_recomputed: the implementation used for the publication (revision 3fb3a5a) run on the recording platform"
+  }
+ }
+}

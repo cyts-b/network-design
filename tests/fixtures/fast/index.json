@@ -1,0 +1,106 @@
+{
+ "cases": [
+  {
+   "id": "fast_01_random7_heuristics",
+   "dataset": "random_7_sources",
+   "instance": 3,
+   "algorithms": [
+    "local",
+    "edge",
+    "edge2",
+    "shuffle_local",
+    "shuffle_edge"
+   ],
+   "reason": "int labels; VSET differs from ET and VSLS differs from LS, so the high-valency transfers change the result",
+   "rule": "smallest instance id in random_7_sources whose five heuristic results reproduce the stored topologies, with VSET topology != ET topology and VSLS topology != LS topology"
+  },
+  {
+   "id": "fast_02_grid1_heuristics",
+   "dataset": "grid_cluster_1",
+   "instance": 1283,
+   "algorithms": [
+    "local",
+    "edge",
+    "edge2",
+    "shuffle_local",
+    "shuffle_edge"
+   ],
+   "reason": "string labels (emitter ids, int sink 0), EPSG:3857 coordinates, emission supplies",
+   "rule": "smallest instance id in grid_cluster_1 whose five heuristic results reproduce the stored topologies, with VSET topology != ET topology"
+  },
+  {
+   "id": "fast_03_random6_prufer",
+   "dataset": "random_6_sources",
+   "instance": 0,
+   "algorithms": [
+    "opt"
+   ],
+   "reason": "exhaustive optimum (Prufer enumeration, 7 nodes)",
+   "rule": "smallest instance id of the Prufer regression sample (instance % 20 == 0) classified exact"
+  },
+  {
+   "id": "fast_04_grid2_hvs_transfer_step",
+   "dataset": "grid_cluster_2",
+   "instance": 390,
+   "algorithms": [
+    "shuffle_edge"
+   ],
+   "reason": "high-valency transfer step in which an isolated high-valency node is reattached; reattachment to the nearest node and reattachment to the transfer target build different intermediate graphs; expected outputs follow nearest-node reattachment",
+   "rule": "first transfer of the smallest grid_cluster_2 instance id in a systematic 10% sample (id % 10 == 0) for which the two reattachments give different best candidates (such instances: 390, 430, 970, 1090)"
+  },
+  {
+   "id": "fast_05_random7_hvs_transfer_step",
+   "dataset": "random_7_sources",
+   "instance": 10,
+   "algorithms": [
+    "shuffle_edge"
+   ],
+   "reason": "high-valency transfer step in which an isolated high-valency node is reattached; reattachment to the nearest node and reattachment to the transfer target build different intermediate graphs; expected outputs follow nearest-node reattachment",
+   "rule": "first transfer of the smallest random_7_sources instance id in a systematic 10% sample (id % 10 == 0) for which the two reattachments build different intermediate graphs (instance 0 has none)"
+  },
+  {
+   "id": "fast_06_random7_cost_rounding",
+   "dataset": "random_7_sources",
+   "instance": 23,
+   "algorithms": [
+    "edge"
+   ],
+   "reason": "same topology as the stored solution, recomputed cost differs from the stored cost in the last bits (platform floating point); stored and recomputed costs are both recorded",
+   "rule": "first (dataset, instance, algorithm) whose recomputed cost differs from the stored cost in the last bits only (topology_equal_fp)"
+  },
+  {
+   "id": "fast_07_random7_edge_order",
+   "dataset": "random_7_sources",
+   "instance": 99,
+   "algorithms": [
+    "local",
+    "edge",
+    "edge2",
+    "shuffle_local",
+    "shuffle_edge"
+   ],
+   "reason": "same topology as the stored solutions, but the edge iteration order of several results differs: the descent accepted a move that removes and re-adds an edge, giving the same tree with a cost one ulp lower in the new summation order; edge order is therefore platform-dependent and is not part of the expectation",
+   "rule": "first (dataset, instance) whose recomputed results have the stored topology but a different edge order"
+  }
+ ],
+ "n_cases": 7,
+ "instances_with_rule_dependent_final_vset_output": 0,
+ "tolerances": {
+  "topology": "exact equality of the undirected edge set (node_order indices)",
+  "cost_rtol": 1e-12,
+  "flow_abs_bound": "n * 2**-53 * sum(|cap|) per edge, against subtree supply sums",
+  "bitwise": "cost_recomputed_hex and edge_cap_hex are bitwise results of the implementation used for the publication (revision 3fb3a5a) on the recording platform (see provenance); other platforms or library versions should compare costs with cost_rtol"
+ },
+ "parameters": {
+  "cost": "sum over edges of edge_cap ** 0.6 * length",
+  "cost_exponent": 0.6,
+  "length": "sqrt((y2 - y1)**2 + (x2 - x1)**2) in instance coordinates (unit square; EPSG:3857 metres for grid instances)",
+  "starting_tree": "complete Euclidean graph over the nodes in order; networkx minimum_spanning_tree (Kruskal, stable sort by weight); leaf-peeling flows",
+  "edge_turn_recursive_level": 2,
+  "high_valency_shuffle": {
+   "high_valency": "degree > 2",
+   "candidates": "4 nearest nodes by Euclidean length",
+   "reattachment": "an isolated high-valency node is reattached to its nearest node (nodes_ij[0])"
+  }
+ }
+}

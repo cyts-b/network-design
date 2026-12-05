@@ -1,0 +1,945 @@
+{
+ "id": "fast_05_random7_hvs_transfer_step",
+ "dataset": "random_7_sources",
+ "instance": 10,
+ "n_nodes": 8,
+ "sink_order": 7,
+ "selection": {
+  "reason": "high-valency transfer step in which an isolated high-valency node is reattached; reattachment to the nearest node and reattachment to the transfer target build different intermediate graphs; expected outputs follow nearest-node reattachment",
+  "rule": "first transfer of the smallest random_7_sources instance id in a systematic 10% sample (id % 10 == 0) for which the two reattachments build different intermediate graphs (instance 0 has none)"
+ },
+ "nodes": [
+  {
+   "order": 0,
+   "label": "1",
+   "label_type": "int",
+   "x": 0.5265810470990555,
+   "y": 0.9336248050574267,
+   "cap": 44280.71776478868,
+   "cap_type": "float"
+  },
+  {
+   "order": 1,
+   "label": "2",
+   "label_type": "int",
+   "x": 0.4338094367574856,
+   "y": 0.8717429279894041,
+   "cap": 96173.2551124114,
+   "cap_type": "float"
+  },
+  {
+   "order": 2,
+   "label": "3",
+   "label_type": "int",
+   "x": 0.8261552518152211,
+   "y": 0.2110423373281488,
+   "cap": 198511.13113577047,
+   "cap_type": "float"
+  },
+  {
+   "order": 3,
+   "label": "4",
+   "label_type": "int",
+   "x": 0.2518348113654538,
+   "y": 0.29296665267021893,
+   "cap": 739491.0895983307,
+   "cap_type": "float"
+  },
+  {
+   "order": 4,
+   "label": "5",
+   "label_type": "int",
+   "x": 0.24053939255833456,
+   "y": 0.5864371681659617,
+   "cap": 74420.97845957654,
+   "cap_type": "float"
+  },
+  {
+   "order": 5,
+   "label": "6",
+   "label_type": "int",
+   "x": 0.25936479527021017,
+   "y": 0.41901255275454363,
+   "cap": 772915.6994675858,
+   "cap_type": "float"
+  },
+  {
+   "order": 6,
+   "label": "7",
+   "label_type": "int",
+   "x": 0.13107367650348334,
+   "y": 0.9100170563155565,
+   "cap": 126240.78883388275,
+   "cap_type": "float"
+  },
+  {
+   "order": 7,
+   "label": "0",
+   "label_type": "int",
+   "x": 0.5318249624359338,
+   "y": 0.5235065855871663,
+   "cap": -2052033.6603723462,
+   "cap_type": "numpy.float64"
+  }
+ ],
+ "initial_tree": {
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    7
+   ]
+  ],
+  "edge_cap": [
+   44280.71776478868,
+   140453.97287720008,
+   198511.13113577047,
+   739491.0895983307,
+   341115.74017065903,
+   266694.7617110828,
+   1853522.5292365756
+  ],
+  "edge_cap_hex": [
+   "0x1.59f16f7eddcb3p+15",
+   "0x1.1252fc873d76bp+17",
+   "0x1.83b790c90e92cp+17",
+   "0x1.691462ddfd518p+19",
+   "0x1.4d1eef5ef4c18p+18",
+   "0x1.0471b0bfdfd77p+18",
+   "0x1.c4852877c0c58p+20"
+  ],
+  "edge_cap_type": [
+   "float",
+   "float",
+   "float",
+   "float",
+   "numpy.float64",
+   "float",
+   "numpy.float64"
+  ],
+  "weight": [
+   0.11151653866054999,
+   0.3051456200499944,
+   0.4292600909543863,
+   0.12627062043750895,
+   0.16847966533954636,
+   0.3415943310511836,
+   0.2918108044428775
+  ],
+  "weight_hex": [
+   "0x1.c8c590e829b47p-4",
+   "0x1.387817ea878b7p-2",
+   "0x1.b78ff510821fdp-2",
+   "0x1.029a2bc9cc3f5p-3",
+   "0x1.590bdde5651f7p-3",
+   "0x1.5dcae78174901p-2",
+   "0x1.2ad07396ce72fp-2"
+  ],
+  "adjacency": [
+   [
+    1
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    7
+   ],
+   [
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    3,
+    4,
+    7
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "fp_set": "0a7a9a5d88be07f82615d47286958ba24931b4b91120596060e216f1a4d79c7e",
+  "fp_ordered": "7e77a11c396308b8f5df0034ad5cff25159bf110e3a1f5166868cbe7cde5a31b",
+  "cost_recomputed": 4159.12191413312,
+  "cost_recomputed_hex": "0x1.03f1f35c3beacp+12"
+ },
+ "parameters": {
+  "cost": "sum over edges of edge_cap ** 0.6 * length",
+  "cost_exponent": 0.6,
+  "length": "sqrt((y2 - y1)**2 + (x2 - x1)**2) in instance coordinates (unit square; EPSG:3857 metres for grid instances)",
+  "starting_tree": "complete Euclidean graph over the nodes in order; networkx minimum_spanning_tree (Kruskal, stable sort by weight); leaf-peeling flows",
+  "edge_turn_recursive_level": 2,
+  "high_valency_shuffle": {
+   "high_valency": "degree > 2",
+   "candidates": "4 nearest nodes by Euclidean length",
+   "reattachment": "an isolated high-valency node is reattached to its nearest node (nodes_ij[0])"
+  }
+ },
+ "tolerances": {
+  "topology": "exact equality of the undirected edge set (node_order indices)",
+  "cost_rtol": 1e-12,
+  "flow_abs_bound": "n * 2**-53 * sum(|cap|) per edge, against subtree supply sums",
+  "bitwise": "cost_recomputed_hex and edge_cap_hex are bitwise results of the implementation used for the publication (revision 3fb3a5a) on the recording platform (see provenance); other platforms or library versions should compare costs with cost_rtol"
+ },
+ "expected": {
+  "shuffle_edge": {
+   "function": "high_valency_shuffle_edge_turn",
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "edge_cap": [
+    44280.71776478868,
+    266694.7617110828,
+    126240.78883388275,
+    198511.13113577047,
+    739491.0895983307,
+    74420.97845957654,
+    1586827.7675254932
+   ],
+   "edge_cap_hex": [
+    "0x1.59f16f7eddcb3p+15",
+    "0x1.0471b0bfdfd77p+18",
+    "0x1.ed20c9f104706p+16",
+    "0x1.83b790c90e92cp+17",
+    "0x1.691462ddfd518p+19",
+    "0x1.22b4fa7c53a9bp+16",
+    "0x1.8368bc47c8cfcp+20"
+   ],
+   "cost_recomputed": 3811.8596587589054,
+   "cost_recomputed_hex": "0x1.dc7b825315e70p+11",
+   "cost_stored": 3811.8596587589054,
+   "cost_stored_hex": "0x1.dc7b825315e70p+11",
+   "regression_classification": "exact",
+   "topology_optimal": true,
+   "time_s_recomputed": null,
+   "time_s_stored": 1.5808053016662598
+  }
+ },
+ "optimum": {
+  "source": "stored exhaustive Prüfer enumeration of the published runs ('opt')",
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    7
+   ]
+  ],
+  "cost_stored": 3811.8596587589054,
+  "cost_stored_hex": "0x1.dc7b825315e70p+11"
+ },
+ "provenance": {
+  "recovered_data": {
+   "dataset": "publication/random_7_sources",
+   "sha256": {
+    "nodes.parquet": "a77b235456fd54b3667aeb669c05fc9fec17d2e143a9cf41f8751242ab920533",
+    "edges.parquet": "e4e45dc2ee7c5494f3c0c1db74b638c3a92f5463ca78812777f9d5f15b369273",
+    "solutions.parquet": "84263cf8a4d90f36429a6b91c7df1f4cb9a4f33b04b2336c714665e504bf1862",
+    "metadata.json": "18f7f38a2ef399ad0697aa9600ffd8994c05ccdb3c136c3f8c9afa3df4dc72ef"
+   }
+  },
+  "stored_values": "cost_stored*, optimum: stored results of the published runs (research datasets)",
+  "recomputed_values": {
+   "revision": "3fb3a5a1570ba9cd9767c8f7b0d3fae24c592460",
+   "python": "3.8.20",
+   "packages": {
+    "numpy": "1.21.6",
+    "networkx": "2.5.1",
+    "pandas": "1.3.5",
+    "pyarrow": "12.0.1"
+   },
+   "platform": "Linux x86_64, glibc 2.39",
+   "cpu": "AMD Ryzen 7 5800U with Radeon Graphics",
+   "PYTHONHASHSEED": "0",
+   "note": "initial_tree, edges, edge_cap, cost_recomputed: the implementation used for the publication (revision 3fb3a5a) run on the recording platform"
+  }
+ },
+ "kind": "hvs_transfer_step",
+ "hvs_step": {
+  "description": "One high-valency transfer of VSET (high_valency_shuffle_edge_turn): every edge of the high-valency node to a former neighbour x is replaced by (target, x); the node is then isolated and is reattached; if the result has a cycle, each cycle edge is removed in turn and edge_turn is applied; the best of these candidates is recorded",
+  "incumbent_tree": {
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "edges_ordered": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "adjacency": [
+    [
+     1
+    ],
+    [
+     0,
+     7,
+     6
+    ],
+    [
+     7
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     3,
+     4,
+     7
+    ],
+    [
+     1
+    ],
+    [
+     1,
+     2,
+     5
+    ]
+   ],
+   "edge_cap": [
+    44280.71776478868,
+    266694.7617110828,
+    126240.78883388275,
+    198511.13113577047,
+    739491.0895983307,
+    74420.97845957654,
+    1586827.7675254932
+   ],
+   "edge_cap_hex": [
+    "0x1.59f16f7eddcb3p+15",
+    "0x1.0471b0bfdfd77p+18",
+    "0x1.ed20c9f104706p+16",
+    "0x1.83b790c90e92cp+17",
+    "0x1.691462ddfd518p+19",
+    "0x1.22b4fa7c53a9bp+16",
+    "0x1.8368bc47c8cfcp+20"
+   ],
+   "cost": 3811.8596587589054,
+   "cost_hex": "0x1.dc7b825315e70p+11"
+  },
+  "high_valency_node": 1,
+  "degree": 3,
+  "former_neighbours": [
+   0,
+   7,
+   6
+  ],
+  "nearest_four": [
+   0,
+   6,
+   4,
+   7
+  ],
+  "target": 4,
+  "expected": {
+   "rule": "nearest-node reattachment: the isolated node is reattached to its nearest node (nearest_four[0])",
+   "reattached_to": 0,
+   "intermediate": {
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "edges_ordered": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "adjacency": [
+     [
+      4,
+      1
+     ],
+     [
+      0
+     ],
+     [
+      7
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      5,
+      7,
+      6
+     ],
+     [
+      3,
+      4,
+      7
+     ],
+     [
+      4
+     ],
+     [
+      2,
+      4,
+      5
+     ]
+    ]
+   },
+   "best_candidate": {
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "edges_ordered": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "adjacency": [
+     [
+      1
+     ],
+     [
+      0,
+      7,
+      6
+     ],
+     [
+      7
+     ],
+     [
+      5
+     ],
+     [
+      5
+     ],
+     [
+      3,
+      4,
+      7
+     ],
+     [
+      1
+     ],
+     [
+      1,
+      2,
+      5
+     ]
+    ],
+    "edge_cap": [
+     44280.71776478868,
+     266694.7617110828,
+     126240.78883388275,
+     198511.13113577047,
+     739491.0895983307,
+     74420.97845957654,
+     1586827.7675254932
+    ],
+    "edge_cap_hex": [
+     "0x1.59f16f7eddcb3p+15",
+     "0x1.0471b0bfdfd77p+18",
+     "0x1.ed20c9f104706p+16",
+     "0x1.83b790c90e92cp+17",
+     "0x1.691462ddfd518p+19",
+     "0x1.22b4fa7c53a9bp+16",
+     "0x1.8368bc47c8cfcp+20"
+    ],
+    "cost": 3811.8596587589054,
+    "cost_hex": "0x1.dc7b825315e70p+11"
+   }
+  },
+  "target_reattachment": {
+   "note": "NOT an expected output: reattachment to the transfer target (the formulation of Table 1 of the paper), recorded so that a test can confirm which reattachment the implementation performs",
+   "reattached_to": 4,
+   "intermediate": {
+    "edges": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "edges_ordered": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "adjacency": [
+     [
+      4
+     ],
+     [
+      4
+     ],
+     [
+      7
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      5,
+      7,
+      6,
+      1
+     ],
+     [
+      3,
+      4,
+      7
+     ],
+     [
+      4
+     ],
+     [
+      2,
+      4,
+      5
+     ]
+    ]
+   },
+   "best_candidate": {
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "edges_ordered": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "adjacency": [
+     [
+      1
+     ],
+     [
+      0,
+      7,
+      6
+     ],
+     [
+      7
+     ],
+     [
+      5
+     ],
+     [
+      5
+     ],
+     [
+      3,
+      4,
+      7
+     ],
+     [
+      1
+     ],
+     [
+      1,
+      2,
+      5
+     ]
+    ],
+    "edge_cap": [
+     44280.71776478868,
+     266694.7617110828,
+     126240.78883388275,
+     198511.13113577047,
+     739491.0895983307,
+     74420.97845957654,
+     1586827.7675254932
+    ],
+    "edge_cap_hex": [
+     "0x1.59f16f7eddcb3p+15",
+     "0x1.0471b0bfdfd77p+18",
+     "0x1.ed20c9f104706p+16",
+     "0x1.83b790c90e92cp+17",
+     "0x1.691462ddfd518p+19",
+     "0x1.22b4fa7c53a9bp+16",
+     "0x1.8368bc47c8cfcp+20"
+    ],
+    "cost": 3811.8596587589054,
+    "cost_hex": "0x1.dc7b825315e70p+11"
+   }
+  },
+  "provenance": "observed during a VSET run of the implementation used for the publication (revision 3fb3a5a) on this instance"
+ }
+}
