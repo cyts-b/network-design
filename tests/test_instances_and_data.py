@@ -26,6 +26,18 @@ def test_shipped_files_match_checksums():
         assert hashlib.sha256((data.DATA_DIR / rel).read_bytes()).hexdigest() == digest, rel
 
 
+def test_every_shipped_file_is_listed():
+    listed = {
+        line.split(None, 1)[1] for line in (data.DATA_DIR / "SHA256SUMS").read_text().splitlines()
+    }
+    shipped = {
+        p.relative_to(data.DATA_DIR).as_posix()
+        for p in data.DATA_DIR.rglob("*")
+        if p.is_file() and p.name != "SHA256SUMS" and "__pycache__" not in p.parts
+    }
+    assert shipped == listed
+
+
 def test_table_checksums_in_metadata():
     for ds in PUBLICATION_DATASETS:
         for table, info in data.metadata(ds)["tables"].items():

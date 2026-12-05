@@ -131,7 +131,7 @@ def test_cycle_move_candidates_are_trees(small_trees):
 
 def test_edge_turn_candidates(small_trees):
     """Removing an edge of an n-node tree gives n reconnections (|A| + |B|), all of them trees,
-    one of which restores the removed edge in each component's enumeration."""
+    one of which re-adds the removed edge in each component's enumeration."""
     tree = small_trees[1]
     for edge in tree.edges:
         candidates = list(_edge_turn_candidates(tree, edge))
